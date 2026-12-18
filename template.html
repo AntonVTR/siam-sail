@@ -23,141 +23,185 @@ $head_extra
 <meta name="twitter:description" content="$description">
 <meta name="twitter:image" content="$og_image">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}assets/fonts/literata.css">
 <link rel="stylesheet" href="${root}assets/style.css">
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 <script type="application/ld+json">$jsonld</script>
 </head>
 <body>
 
-<header class="nav">
-  <a class="brand" href="$root">
-    <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-      <path d="M33 5 L 33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M35 8 L 51 6 L 49 24 L 34 26 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M4 31 C 18 27, 42 26, 60 29 L 57 38 C 44 44, 18 44, 4 40 Z" fill="currentColor"/>
-    </svg>
-    <span>Siam&nbsp;Sail</span>
-  </a>
-  <nav class="lang" aria-label="Languages">
-    $lang_links
-  </nav>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="$theme_label" title="$theme_label">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
-  </button>
-  <a class="btn btn-small" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
+<a class="skip" href="#main">$skip</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="masthead__issue">
+      <span class="issue">$kicker</span>
+      <div class="tools">
+        <nav class="lang" aria-label="Languages">
+          $lang_links
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="$theme_label" title="$theme_label">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="masthead__main">
+      <a class="wordmark" href="$root">
+        <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <path d="M33 5 L 33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M35 8 L 51 6 L 49 24 L 34 26 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M4 31 C 18 27, 42 26, 60 29 L 57 38 C 44 44, 18 44, 4 40 Z" fill="currentColor"/>
+        </svg>
+        <span>Siam&nbsp;Sail</span>
+      </a>
+      <a class="btn btn--ink masthead__cta" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
+    </div>
+  </div>
 </header>
 
-<main>
+<main id="main">
 
-<section class="hero">
-  <div class="hero-copy">
-    <p class="kicker">$kicker</p>
-    <h1>$h1</h1>
-    <p class="tagline">$tagline</p>
-    <p class="lead">$hero_sub</p>
-    <div class="actions">
-      <a class="btn" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
-      <a class="btn btn-ghost" href="$video" rel="noopener" target="_blank">$cta_secondary</a>
+<section class="section hero">
+  <div class="wrap split">
+    <div class="split__text reveal">
+      <h1>$h1</h1>
+      <p class="tagline">$tagline</p>
+      <p class="lede">$hero_sub</p>
+      <div class="actions">
+        <a class="btn btn--ink" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
+        <a class="btn btn--ghost" href="$video" rel="noopener" target="_blank">$cta_secondary</a>
+      </div>
+      <p class="note">$hero_note</p>
     </div>
-    <p class="note">$hero_note</p>
-  </div>
-  <div class="hero-art">
-    <figure class="hero-photo">
-      <img src="${root}assets/hero.jpg" alt="$h1: $tagline" width="700" height="440">
-      <figcaption class="cap">$hero_caption</figcaption>
+    <figure class="frame split__proof reveal reveal--delay">
+      <img src="${root}assets/hero.jpg" alt="$h1: $tagline" width="700" height="440" fetchpriority="high">
+      <figcaption>$hero_caption</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section" id="what">
-  <h2>$what_h</h2>
-  <p class="lead">$what_lead</p>
-  <div class="cards">
-    <article class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
-      <h3>$f1_t</h3>
-      <p>$f1_d</p>
-    </article>
-    <article class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/><path d="M6.5 9h2M6.5 12h2M15.5 9h2M15.5 12h2"/></svg>
-      <h3>$f2_t</h3>
-      <p>$f2_d</p>
-    </article>
-    <article class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M11 7l2 2M11 15l2 2"/></svg>
-      <h3>$f3_t</h3>
-      <p>$f3_d</p>
-    </article>
-    <article class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>
-      <h3>$f4_t</h3>
-      <p>$f4_d</p>
-    </article>
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">01</span>
+      <div>
+        <h2>$what_h</h2>
+        <p class="lede">$what_lead</p>
+      </div>
+    </div>
+    <dl class="spec reveal">
+      <div class="spec__row"><dt>$f1_t</dt><dd>$f1_d</dd></div>
+      <div class="spec__row"><dt>$f2_t</dt><dd>$f2_d</dd></div>
+      <div class="spec__row"><dt>$f3_t</dt><dd>$f3_d</dd></div>
+      <div class="spec__row"><dt>$f4_t</dt><dd>$f4_d</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section section-alt" id="how">
-  <h2>$how_h</h2>
-  <ol class="steps">
-    <li><span class="num">1</span><h3>$s1_t</h3><p>$s1_d</p></li>
-    <li><span class="num">2</span><h3>$s2_t</h3><p>$s2_d</p></li>
-    <li><span class="num">3</span><h3>$s3_t</h3><p>$s3_d</p></li>
-  </ol>
+<section class="section section--alt" id="how">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">02</span>
+      <div><h2>$how_h</h2></div>
+    </div>
+    <ol class="steps reveal">
+      <li><h3>$s1_t</h3><p>$s1_d</p></li>
+      <li><h3>$s2_t</h3><p>$s2_d</p></li>
+      <li><h3>$s3_t</h3><p>$s3_d</p></li>
+    </ol>
+  </div>
 </section>
 
 <section class="section" id="proof">
-  <h2>$proof_h</h2>
-  <p class="lead">$proof_p</p>
-  <div class="video">
-    <iframe src="$video_embed" title="$h1 — $proof_h" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <div class="wrap split split--flip">
+    <div class="split__text reveal">
+      <div class="s-head">
+        <span class="s-num" aria-hidden="true">03</span>
+        <div>
+          <h2>$proof_h</h2>
+          <p class="lede">$proof_p</p>
+        </div>
+      </div>
+      <p class="links">
+        <a class="link" href="$video" rel="noopener" target="_blank">$watch</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a class="link" href="$playlist_url" rel="noopener" target="_blank">$playlist</a>
+      </p>
+    </div>
+    <div class="video split__proof reveal reveal--delay">
+      <iframe src="$video_embed" title="$h1 — $proof_h" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
   </div>
-  <p class="center">
-    <a class="link" href="$video" rel="noopener" target="_blank">$watch</a>
-    &nbsp;·&nbsp;
-    <a class="link" href="$playlist_url" rel="noopener" target="_blank">$playlist</a>
-  </p>
 </section>
 
-<section class="section section-alt" id="faq">
-  <h2>$faq_h</h2>
-  <div class="faq">
-    <details><summary>$q1</summary><p>$a1</p></details>
-    <details><summary>$q2</summary><p>$a2</p></details>
-    <details><summary>$q3</summary><p>$a3</p></details>
-    <details><summary>$q4</summary><p>$a4</p></details>
+<section class="section section--alt" id="faq">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">04</span>
+      <div><h2>$faq_h</h2></div>
+    </div>
+    <div class="faq reveal">
+      <details><summary>$q1</summary><p>$a1</p></details>
+      <details><summary>$q2</summary><p>$a2</p></details>
+      <details><summary>$q3</summary><p>$a3</p></details>
+      <details><summary>$q4</summary><p>$a4</p></details>
+    </div>
   </div>
 </section>
 
 <section class="buy" id="buy">
-  <h2>$buy_h</h2>
-  <p class="lead lead-center">$buy_p</p>
-  <a class="btn btn-big" href="$boosty" rel="noopener" target="_blank">$buy_cta</a>
-  <p class="note">$buy_note</p>
+  <div class="wrap buy__inner">
+    <div class="buy__text reveal">
+      <h2>$buy_h</h2>
+      <p class="lede">$buy_p</p>
+    </div>
+    <div class="buy__action reveal reveal--delay">
+      <a class="btn btn--accent" href="$boosty" rel="noopener" target="_blank">$buy_cta</a>
+      <p class="note">$buy_note</p>
+    </div>
+  </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div>
-    <p class="footer-about">$footer_about</p>
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <a class="footer__mark" href="$root">Siam Sail</a>
+      <p class="footer__tag">$footer_about</p>
+    </div>
+    <nav class="footer__links" aria-label="$footer_links">
+      <a href="$boosty" rel="noopener" target="_blank">Boosty</a>
+      <a href="$youtube" rel="noopener" target="_blank">YouTube</a>
+      <a href="$playlist_url" rel="noopener" target="_blank">$playlist</a>
+    </nav>
     <p class="rights">$rights</p>
   </div>
-  <nav aria-label="$footer_links">
-    <h4>$footer_links</h4>
-    <a href="$boosty" rel="noopener" target="_blank">Boosty</a>
-    <a href="$youtube" rel="noopener" target="_blank">YouTube</a>
-    <a href="$playlist_url" rel="noopener" target="_blank">$playlist</a>
-  </nav>
 </footer>
 
 <script>
-document.getElementById("themeToggle").addEventListener("click", function () {
-  var el = document.documentElement;
-  var dark = el.getAttribute("data-theme") === "dark" ||
-    (!el.hasAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  var next = dark ? "light" : "dark";
-  el.setAttribute("data-theme", next);
-  try { localStorage.setItem("theme", next); } catch (e) {}
-});
+(function () {
+  var btn = document.getElementById("themeToggle");
+  btn.addEventListener("click", function () {
+    var el = document.documentElement;
+    var dark = el.getAttribute("data-theme") === "dark" ||
+      (!el.hasAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    el.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+  }
+})();
 </script>
 
 </body>

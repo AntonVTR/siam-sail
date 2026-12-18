@@ -47,8 +47,26 @@ sitemap pick it up automatically.
 - JSON-LD: `WebSite`, `Product` (offers URL → Boosty), `FAQPage` matching the
   visible FAQ
 - semantic sections, one `h1`, descriptive link text, lazy-loaded video
-- the only script is a ~10-line theme toggle (no dependencies, no cookies)
+- the only script is the theme toggle + a scroll reveal (no dependencies, no cookies)
 - `sitemap.xml`, `robots.txt`
+
+## Design
+
+Editorial / newsprint system, built with the Hallmark rules:
+
+- **Macrostructure** — Split Studio: every claim is paired with its proof, and
+  the pairing alternates sides down the page.
+- **Nav** — newspaper masthead (issue line · wordmark · CTA, double rule).
+- **Colour** — brand-locked OKLCH tokens: navy ink, teak accent (< 5 % of any
+  viewport), tinted off-white paper. No pure black/white, no gradients.
+- **Type** — **Literata** display (self-hosted in `assets/fonts/`, Latin +
+  Cyrillic subsets, 134 KB) over the system sans for body.
+- **Sections** — spec-sheet rows instead of feature cards, `01–04` margin
+  numerals for section heads, hairline rules, a navy buy band.
+- **Motion** — one staggered fade-up on scroll, disabled under
+  `prefers-reduced-motion`; content stays visible without JavaScript.
+- Contrast is checked in both themes (body text ≥ 6.8:1), hit targets ≥ 44 px
+  on phones, no horizontal scroll down to 320 px.
 
 ## Light / dark theme
 
