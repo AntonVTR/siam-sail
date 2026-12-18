@@ -13,7 +13,7 @@ from string import Template
 
 # SET THIS to the real public domain before publishing (canonical/OG/sitemap).
 # Override without editing:  SITE_URL=https://you.github.io/siam-sail python3 build.py
-SITE_URL = os.environ.get("SITE_URL", "https://siam-sail.github.io").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://antonvtr.github.io/siam-sail").rstrip("/")
 
 BOOSTY = "https://boosty.to/siam_sail"
 YOUTUBE = "https://www.youtube.com/@AntonVTR"

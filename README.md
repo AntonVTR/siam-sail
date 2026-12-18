@@ -19,9 +19,9 @@ Python 3.8+ standard library only. The build:
 - emits `dist/sitemap.xml` and `dist/robots.txt`
 - copies `assets/` (style sheet, favicon, OG image) into `dist/assets/`
 
-**Before publishing set `SITE_URL` at the top of `build.py`** — it feeds
-canonical URLs, `hreflang`, Open Graph tags and the sitemap. It currently holds
-a placeholder.
+**`SITE_URL` at the top of `build.py`** feeds canonical URLs, `hreflang`,
+Open Graph tags and the sitemap. It is set to the GitHub Pages address —
+change it (or pass the `SITE_URL` env var) if the site ever moves.
 
 ## Languages
 
@@ -72,10 +72,10 @@ python3 build.py        # re-copy into dist/
    git push -u origin main        # pushing needs your own go-ahead
    ```
 2. Repo **Settings → Pages → Source: GitHub Actions**.
-3. Set `SITE_URL` in `build.py` to the real address
-   (`https://<you>.github.io/<repo>` for a project page) — canonical,
-   `hreflang`, Open Graph and the sitemap all read it. It can also be passed
-   as an env var instead of editing the file.
+3. `SITE_URL` in `build.py` must match the address the site is served from —
+   it is set to `https://antonvtr.github.io/siam-sail` (canonical, `hreflang`,
+   Open Graph and the sitemap all read it). It can also be passed as an env
+   var instead of editing the file.
 
 The page then lives at that URL with the language switcher in the header
 (`EN ES FR JA RU TH ZH`), one directory per language.
