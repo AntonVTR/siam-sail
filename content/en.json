@@ -27,6 +27,9 @@
   "s2_d": "The plan package is yours right after the purchase.",
   "s3_t": "Cut and assemble",
   "s3_d": "Send the files to your CNC, cut the sheets, follow the manual.",
+  "anim_h": "Watch it go together",
+  "anim_p": "The manual's numbered steps in build order — frames and bulkheads first, then the hull panels, then the deck: the same sequence you follow at the bench.",
+  "anim_caption": "Assembly sequence from the manual: frames and bulkheads, hull panels, deck — step by step.",
   "proof_h": "Proven, not promised",
   "proof_p": "The design has been built, sailed and cruised on real trips — watch the flagship film and a multi-day coastal run.",
   "watch": "Watch the film",
@@ -49,5 +52,9 @@
   "rights": "© 2026 Siam Sail",
   "theme_label": "Switch colour theme",
   "hero_caption": "SIAM Skiff — built, launched, sailed",
+  "model_h": "Cut flat, assembled in 3D",
+  "model_p": "Every part of the hull is a flat sheet — this is the whole boat the way the cut files see it: the outer contour of each panel, one line per edge, holes and thickness left out. Drag to rotate.",
+  "model_caption": "The same profiles the CNC cuts — nothing redrawn, nothing scaled.",
+  "model_na": "3D view unavailable.",
   "skip": "Skip to content"
 }

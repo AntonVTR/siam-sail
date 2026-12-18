@@ -1,7 +1,7 @@
 /* Hallmark · genre: editorial · macrostructure: Split Studio · theme: Newsprint
  * · enrichment: real photography (own video frame + Boosty cover) · nav: N6 masthead
  * · footer: Ft1 mast-headed · hero: H2 split diptych (7/5, right=photo, divider=negative space)
- * · section heads: S1 left-margin numerals 01–04 · features: F3 tabular spec sheet
+ * · section heads: S1 left-margin numerals 01–05 · features: F3 tabular spec sheet
  * · steps: F4 horizontal, numbering 01–03, connector=hairline · CTA: C1 rectangular chips
  * · palette: brand-locked (navy ink · teak accent · off-white paper) in OKLCH
  * Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4
@@ -250,7 +250,11 @@ a:hover { color: var(--color-heading); }
   overflow: hidden; aspect-ratio: 700 / 440; background: var(--color-paper-2);
 }
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.frame figcaption {
+/* the assembly GIF is 1000 × 660: keep its own ratio so the burned-in step
+   number is not cropped by the default 700 / 440 frame */
+.frame--anim { aspect-ratio: 1000 / 660; }
+.frame figcaption,
+.wire figcaption {
   position: absolute; left: 0; bottom: 0;
   background: var(--color-band); color: var(--color-band-ink);
   font-size: var(--t-xs); letter-spacing: .04em;
@@ -263,6 +267,25 @@ a:hover { color: var(--color-heading); }
   overflow: hidden; background: var(--color-band);
 }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* 3D wire model — hairline frame with nothing behind the canvas, so the
+   page's own background (paper or tint band, light or dark) shows through */
+.wire {
+  position: relative; margin: 0;
+  border: 1px solid var(--color-rule); border-radius: var(--radius);
+  overflow: hidden; aspect-ratio: 16 / 9; background: transparent;
+}
+.wire canvas {
+  display: block; width: 100%; height: 100%;
+  touch-action: pan-y; cursor: grab;
+}
+.wire canvas:active { cursor: grabbing; }
+.wire canvas[hidden] { display: none; }
+.wire__msg {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  margin: 0; font-size: var(--t-sm); color: var(--color-muted);
+}
+.wire__msg[hidden] { display: none; }
 
 /* ---------- section head (S1 left-margin numerals) ---------- */
 

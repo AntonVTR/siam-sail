@@ -27,6 +27,9 @@
   "s2_d": "Le pack de plans vous appartient dès le paiement effectué.",
   "s3_t": "Découpe et assemblage",
   "s3_d": "Envoyez les fichiers à votre CNC, découpez les panneaux, suivez le manuel.",
+  "anim_h": "Voyez-le s'assembler",
+  "anim_p": "Les étapes numérotées du manuel dans l'ordre de construction : d'abord les couples et membrures, puis les panneaux de coque, puis le pont — la même séquence qu'à l'établi.",
+  "anim_caption": "Séquence d'assemblage du manuel : couples et membrures, panneaux de coque, pont — étape par étape.",
   "proof_h": "Prouvé, pas promis",
   "proof_p": "Le design a été construit, navigué et parcouru en vraies traversées : regardez le film principal et une traversée côtière de plusieurs jours.",
   "watch": "Voir le film",
@@ -49,5 +52,9 @@
   "rights": "© 2026 Siam Sail",
   "theme_label": "Changer de thème",
   "hero_caption": "SIAM Skiff — construit, mis à l'eau, navigué",
+  "model_h": "Découpe à plat, assemblage en 3D",
+  "model_p": "Chaque pièce de la coque est une plaque plane : voici le bateau entier tel que le voient les fichiers de découpe — le contour extérieur de chaque panneau, un trait par arête, sans trous ni épaisseur. Faites glisser pour tourner.",
+  "model_caption": "Les mêmes profils que découpe la commande numérique : rien de redessiné ni mis à l'échelle.",
+  "model_na": "Vue 3D indisponible.",
   "skip": "Aller au contenu"
 }

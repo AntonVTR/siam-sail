@@ -27,6 +27,9 @@
   "s2_d": "El paquete de planos es tuyo justo después de pagar.",
   "s3_t": "Corta y monta",
   "s3_d": "Envía los archivos a tu CNC, corta las láminas y sigue el manual.",
+  "anim_h": "Míralo montarse",
+  "anim_p": "Los pasos numerados del manual en el orden de construcción: primero cuadernas y barrotas, después los paneles del casco, después la cubierta — la misma secuencia que sigues en el taller.",
+  "anim_caption": "Secuencia de montaje del manual: cuadernas y barrotas, paneles del casco, cubierta — paso a paso.",
   "proof_h": "Probado, no prometido",
   "proof_p": "El diseño ya está construido, navegado y hecho en travesías reales: mira la película principal y una travesía costera de varios días.",
   "watch": "Ver la película",
@@ -49,5 +52,9 @@
   "rights": "© 2026 Siam Sail",
   "theme_label": "Cambiar el tema de color",
   "hero_caption": "SIAM Skiff — construido, botado, navegando",
+  "model_h": "Cortado plano, montado en 3D",
+  "model_p": "Cada parte del casco es una lámina plana: así se ve el barco completo tal como lo ven los archivos de corte — el contorno exterior de cada panel, una línea por borde, sin agujeros ni espesor. Arrastra para girar.",
+  "model_caption": "Los mismos perfiles que corta la CNC: nada redibujado ni escalado.",
+  "model_na": "Vista 3D no disponible.",
   "skip": "Saltar al contenido"
 }

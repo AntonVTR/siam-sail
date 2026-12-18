@@ -83,10 +83,28 @@ $head_extra
   </div>
 </section>
 
-<section class="section" id="what">
+<section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
       <span class="s-num" aria-hidden="true">01</span>
+      <div>
+        <h2>$model_h</h2>
+        <p class="lede">$model_p</p>
+      </div>
+    </div>
+    <figure class="wire reveal" id="wire">
+      <canvas id="wireCanvas" role="img" aria-label="$model_caption"></canvas>
+      <figcaption>$model_caption</figcaption>
+      <p class="wire__msg" id="wireMsg" hidden>$model_na</p>
+      <noscript><p class="wire__msg">$model_na</p></noscript>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>$what_h</h2>
         <p class="lede">$what_lead</p>
@@ -104,7 +122,7 @@ $head_extra
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
+      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>$how_h</h2></div>
     </div>
     <ol class="steps reveal">
@@ -115,11 +133,27 @@ $head_extra
   </div>
 </section>
 
-<section class="section" id="proof">
+<section class="section" id="assembly">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">04</span>
+      <div>
+        <h2>$anim_h</h2>
+        <p class="lede">$anim_p</p>
+      </div>
+    </div>
+    <figure class="frame frame--anim reveal">
+      <img src="${root}assets/assembly-animation.gif" alt="$anim_caption" width="1000" height="660" loading="lazy">
+      <figcaption>$anim_caption</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--alt" id="proof">
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">03</span>
+        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>$proof_h</h2>
           <p class="lede">$proof_p</p>
@@ -137,10 +171,10 @@ $head_extra
   </div>
 </section>
 
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
+      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>$faq_h</h2></div>
     </div>
     <div class="faq reveal">
@@ -213,6 +247,7 @@ $head_extra
   }
 })();
 </script>
+<script src="${root}assets/wire.js" defer></script>
 
 </body>
 </html>
