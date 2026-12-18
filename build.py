@@ -5,13 +5,15 @@ Standard library only:  python3 build.py  ->  dist/
 """
 import html
 import json
+import os
 import shutil
 from datetime import date
 from pathlib import Path
 from string import Template
 
 # SET THIS to the real public domain before publishing (canonical/OG/sitemap).
-SITE_URL = "https://siam-sail.github.io"
+# Override without editing:  SITE_URL=https://you.github.io/siam-sail python3 build.py
+SITE_URL = os.environ.get("SITE_URL", "https://siam-sail.github.io").rstrip("/")
 
 BOOSTY = "https://boosty.to/siam_sail"
 YOUTUBE = "https://www.youtube.com/@AntonVTR"

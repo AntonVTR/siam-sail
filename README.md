@@ -61,11 +61,28 @@ google-chrome --headless=new --disable-gpu --hide-scrollbars \
 python3 build.py        # re-copy into dist/
 ```
 
-## Deploy
+## Deploy — GitHub Pages
 
-`dist/` is the site — push it to any static host (GitHub Pages, Netlify, Cloudflare
-Pages) or serve it as-is. No server-side code, no cookies, no analytics unless
-you add them.
+`.github/workflows/pages.yml` builds and publishes on every push to `main`:
+
+1. Create a GitHub repo for **this folder** (`siam-sail/`) and push it:
+   ```bash
+   cd siam-sail
+   git remote add origin git@github.com:<you>/<repo>.git
+   git push -u origin main        # pushing needs your own go-ahead
+   ```
+2. Repo **Settings → Pages → Source: GitHub Actions**.
+3. Set `SITE_URL` in `build.py` to the real address
+   (`https://<you>.github.io/<repo>` for a project page) — canonical,
+   `hreflang`, Open Graph and the sitemap all read it. It can also be passed
+   as an env var instead of editing the file.
+
+The page then lives at that URL with the language switcher in the header
+(`EN ES FR JA RU TH ZH`), one directory per language.
+
+Any other static host works too: publish the **contents of `dist/`**
+(GitHub Pages, Netlify, Cloudflare Pages) — no server-side code, no cookies,
+no analytics unless you add them.
 
 ## Layout
 
