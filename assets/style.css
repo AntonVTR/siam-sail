@@ -169,12 +169,22 @@ a:hover { color: var(--color-heading); }
 }
 .wordmark {
   grid-column: 2; justify-self: center;
-  display: flex; align-items: center; gap: .6rem;
+  display: flex; align-items: center; gap: .7rem;
   font-family: var(--font-display); font-weight: 600;
   font-size: clamp(1.5rem, 3vw, 2.15rem); letter-spacing: -.02em;
   color: var(--color-heading); text-decoration: none;
 }
-.wordmark svg { width: 46px; height: 35px; flex: none; }
+.wordmark__text { display: flex; flex-direction: column; line-height: 1.05; }
+.wordmark__acronym {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: .6rem; letter-spacing: .17em; text-transform: uppercase;
+  color: var(--color-muted); margin-top: .4rem;
+}
+.mark { width: 54px; height: 41px; flex: none; }
+.mark-hull, .mark-mast, .mark-sail {
+  fill: none; stroke: currentColor; stroke-width: 3;
+  stroke-linejoin: round; stroke-linecap: round;
+}
 .masthead__cta { grid-column: 3; justify-self: end; }
 
 /* ---------- buttons ---------- */
@@ -346,10 +356,12 @@ a:hover { color: var(--color-heading); }
   justify-content: space-between; gap: var(--sp-5) var(--sp-7);
 }
 .footer__mark {
+  display: flex; align-items: center; gap: .6rem;
   font-family: var(--font-display); font-weight: 600;
   font-size: var(--t-xl); letter-spacing: -.02em;
   color: var(--color-heading); text-decoration: none;
 }
+.footer__mark .mark { width: 46px; height: 35px; }
 .footer__tag { color: var(--color-muted); font-size: var(--t-sm); max-width: 42ch; margin-top: var(--sp-2); }
 .footer__links { display: flex; flex-wrap: wrap; gap: var(--sp-5); }
 .footer__links a { color: var(--color-ink); text-decoration: none; font-size: var(--t-sm); display: inline-block; padding-block: .35rem; }
@@ -397,8 +409,10 @@ a:hover { color: var(--color-heading); }
   .issue { display: none; }
   .masthead__main { grid-template-columns: 1fr; }
   .masthead__cta { display: none; }
-  .wordmark span { font-size: 1.35rem; }
-  .wordmark svg { width: 38px; height: 29px; }
+  .wordmark__name { font-size: 1.35rem; }
+  .wordmark__acronym { display: none; }
+  .mark { width: 40px; height: 30px; }
+  .footer__mark .mark { width: 38px; height: 29px; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
   .footer__links a, .link { min-height: 44px; display: inline-flex; align-items: center; }
   .footer__links { gap: var(--sp-4); }

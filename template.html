@@ -47,12 +47,15 @@ $head_extra
     </div>
     <div class="masthead__main">
       <a class="wordmark" href="$root">
-        <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path d="M33 5 L 33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M35 8 L 51 6 L 49 24 L 34 26 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M4 31 C 18 27, 42 26, 60 29 L 57 38 C 44 44, 18 44, 4 40 Z" fill="currentColor"/>
+        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
+          <path class="mark-mast" d="M36 5 L36 29"/>
+          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
         </svg>
-        <span>Siam&nbsp;Sail</span>
+        <span class="wordmark__text">
+          <span class="wordmark__name">Siam&nbsp;Sail</span>
+          <span class="wordmark__acronym">Simple · Ingenious · Agile · Modern</span>
+        </span>
       </a>
       <a class="btn btn--ink masthead__cta" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
     </div>
@@ -167,7 +170,14 @@ $head_extra
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
-      <a class="footer__mark" href="$root">Siam Sail</a>
+      <a class="footer__mark" href="$root">
+        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
+          <path class="mark-mast" d="M36 5 L36 29"/>
+          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
+        </svg>
+        <span>Siam&nbsp;Sail</span>
+      </a>
       <p class="footer__tag">$footer_about</p>
     </div>
     <nav class="footer__links" aria-label="$footer_links">

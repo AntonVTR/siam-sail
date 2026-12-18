@@ -50,6 +50,23 @@ sitemap pick it up automatically.
 - the only script is the theme toggle + a scroll reveal (no dependencies, no cookies)
 - `sitemap.xml`, `robots.txt`
 
+## A/B — current vs previous design
+
+| variant | design | where |
+|---|---|---|
+| **B — current** | editorial Split Studio: masthead, spec sheet, Literata | `/` |
+| **A — previous** | photo hero, feature cards, system sans | `/design-a/` |
+
+- Both are served from the same site. Variant A is a static snapshot in
+  `ab/design-a/` (rebuilt from the `design-a` tag) and is marked `noindex`, so
+  the test never competes with the live page in search results.
+- Git tags **`design-a`** (commit `265df11`) and **`design-b`** (`881d4ac`) pin
+  each design: `git show design-a:assets/style.css` to inspect either, or
+  `git checkout design-a` to run it locally.
+- To run the test, split traffic between `/` and `/design-a/` (ad set, link, or
+  redirect) and compare clicks on the Boosty CTA.
+- `build.py` copies `ab/design-a/` into `dist/design-a/` on every build.
+
 ## Design
 
 Editorial / newsprint system, built with the Hallmark rules:
@@ -61,6 +78,11 @@ Editorial / newsprint system, built with the Hallmark rules:
   viewport), tinted off-white paper. No pure black/white, no gradients.
 - **Type** — **Literata** display (self-hosted in `assets/fonts/`, Latin +
   Cyrillic subsets, 134 KB) over the system sans for body.
+- **Wordmark** — drawn from the brand book (`app.notion.com` → brand book →
+  logo): uniform-weight line art, flat vector, monochrome-safe — skiff in
+  side view with a single balanced lug sail, sail · mast · hull only, no
+  rigging clutter. Layout B: mark left, `Siam Sail` right, the acronym
+  *Simple · Ingenious · Agile · Modern* underneath (dropped on phones).
 - **Sections** — spec-sheet rows instead of feature cards, `01–04` margin
   numerals for section heads, hairline rules, a navy buy band.
 - **Motion** — one staggered fade-up on scroll, disabled under

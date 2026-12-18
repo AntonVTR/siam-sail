@@ -125,6 +125,11 @@ def main():
     OUT.mkdir()
     shutil.copytree(BASE / "assets", OUT / "assets")
 
+    # A/B variant A — the previous design, served beside the current one
+    ab = BASE / "ab" / "design-a"
+    if ab.exists():
+        shutil.copytree(ab, OUT / "design-a", dirs_exist_ok=True)
+
     for lang, data in content.items():
         prefix = "" if lang == X_DEFAULT else "../"
         canonical = f"{SITE_URL}/" if lang == X_DEFAULT else f"{SITE_URL}/{lang}/"
