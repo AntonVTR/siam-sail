@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="$code">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+$head_extra
+<meta name="theme-color" content="#14324f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siam Sail">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$canonical">
+<meta property="og:image" content="$og_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$h1 — $tagline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$description">
+<meta name="twitter:image" content="$og_image">
+<link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}assets/style.css">
+<script type="application/ld+json">$jsonld</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="$root">
+    <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+      <path d="M33 5 L 33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M35 8 L 51 6 L 49 24 L 34 26 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M4 31 C 18 27, 42 26, 60 29 L 57 38 C 44 44, 18 44, 4 40 Z" fill="currentColor"/>
+    </svg>
+    <span>Siam&nbsp;Sail</span>
+  </a>
+  <nav class="lang" aria-label="Languages">
+    $lang_links
+  </nav>
+  <a class="btn btn-small" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">$kicker</p>
+    <h1>$h1</h1>
+    <p class="tagline">$tagline</p>
+    <p class="lead">$hero_sub</p>
+    <div class="actions">
+      <a class="btn" href="$boosty" rel="noopener" target="_blank">$cta_primary</a>
+      <a class="btn btn-ghost" href="$video" rel="noopener" target="_blank">$cta_secondary</a>
+    </div>
+    <p class="note">$hero_note</p>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 640 440" role="img" aria-label="$h1: $tagline">
+      <g class="art-sail">
+        <path d="M328 74 C 388 66, 452 60, 506 58 L 498 222 C 442 226, 382 232, 324 236 Z"/>
+        <path d="M324 236 L 498 222" class="art-boom"/>
+        <path d="M328 74 L 506 58" class="art-yard"/>
+      </g>
+      <path class="art-mast" d="M402 44 L 394 300"/>
+      <path class="art-hull" d="M80 262 C 240 248, 430 244, 588 256 L 604 272 C 556 340, 420 356, 250 350 C 172 347, 116 340, 80 332 Z"/>
+      <path class="art-seam" d="M106 300 C 250 292, 430 290, 574 296"/>
+      <path class="art-water" d="M30 396 L 610 396"/>
+      <path class="art-wave" d="M60 424 q 30 -12 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <h2>$what_h</h2>
+  <p class="lead lead-center">$what_lead</p>
+  <div class="cards">
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
+      <h3>$f1_t</h3>
+      <p>$f1_d</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/><path d="M6.5 9h2M6.5 12h2M15.5 9h2M15.5 12h2"/></svg>
+      <h3>$f2_t</h3>
+      <p>$f2_d</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M11 7l2 2M11 15l2 2"/></svg>
+      <h3>$f3_t</h3>
+      <p>$f3_d</p>
+    </article>
+    <article class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>
+      <h3>$f4_t</h3>
+      <p>$f4_d</p>
+    </article>
+  </div>
+</section>
+
+<section class="section section-alt" id="how">
+  <h2>$how_h</h2>
+  <ol class="steps">
+    <li><span class="num">1</span><h3>$s1_t</h3><p>$s1_d</p></li>
+    <li><span class="num">2</span><h3>$s2_t</h3><p>$s2_d</p></li>
+    <li><span class="num">3</span><h3>$s3_t</h3><p>$s3_d</p></li>
+  </ol>
+</section>
+
+<section class="section" id="proof">
+  <h2>$proof_h</h2>
+  <p class="lead lead-center">$proof_p</p>
+  <div class="video">
+    <iframe src="$video_embed" title="$h1 — $proof_h" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="center">
+    <a class="link" href="$video" rel="noopener" target="_blank">$watch</a>
+    &nbsp;·&nbsp;
+    <a class="link" href="$playlist_url" rel="noopener" target="_blank">$playlist</a>
+  </p>
+</section>
+
+<section class="section section-alt" id="faq">
+  <h2>$faq_h</h2>
+  <div class="faq">
+    <details><summary>$q1</summary><p>$a1</p></details>
+    <details><summary>$q2</summary><p>$a2</p></details>
+    <details><summary>$q3</summary><p>$a3</p></details>
+    <details><summary>$q4</summary><p>$a4</p></details>
+  </div>
+</section>
+
+<section class="buy" id="buy">
+  <h2>$buy_h</h2>
+  <p class="lead lead-center">$buy_p</p>
+  <a class="btn btn-big" href="$boosty" rel="noopener" target="_blank">$buy_cta</a>
+  <p class="note">$buy_note</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div>
+    <p class="footer-about">$footer_about</p>
+    <p class="rights">$rights</p>
+  </div>
+  <nav aria-label="$footer_links">
+    <h4>$footer_links</h4>
+    <a href="$boosty" rel="noopener" target="_blank">Boosty</a>
+    <a href="$youtube" rel="noopener" target="_blank">YouTube</a>
+    <a href="$playlist_url" rel="noopener" target="_blank">$playlist</a>
+  </nav>
+</footer>
+
+</body>
+</html>

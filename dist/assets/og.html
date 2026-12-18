@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SIAM Skiff — plans</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #14324f; color: #f7f4ee;
+    display: flex; align-items: center; gap: 40px;
+    padding: 0 70px; position: relative;
+  }
+  body::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 12px; background: #b4653a;
+  }
+  .copy { flex: 1.05; }
+  .kicker {
+    text-transform: uppercase; letter-spacing: .14em; font-size: 20px;
+    font-weight: 700; color: #e8a37c; margin: 0 0 22px;
+  }
+  h1 { font-size: 96px; line-height: 1; margin: 0 0 14px; letter-spacing: -0.03em; }
+  .tagline { font-size: 40px; font-weight: 600; color: #8fc3dd; margin: 0 0 26px; }
+  .sub { font-size: 27px; line-height: 1.45; color: #cfd9e3; margin: 0; max-width: 30ch; }
+  .badge {
+    position: absolute; right: 70px; top: 46px;
+    border: 2px solid #b4653a; color: #e8a37c;
+    border-radius: 999px; padding: 10px 24px;
+    font-size: 21px; font-weight: 700; letter-spacing: .04em;
+  }
+  .art { flex: .95; }
+  .art svg { width: 100%; height: auto; display: block; }
+  .sail { fill: #f7f4ee; stroke: #f7f4ee; stroke-width: 4; }
+  .spar { fill: none; stroke: #b4653a; stroke-width: 9; stroke-linecap: round; }
+  .mast { fill: none; stroke: #f7f4ee; stroke-width: 9; stroke-linecap: round; }
+  .hull { fill: #0c2136; stroke: #f7f4ee; stroke-width: 5; stroke-linejoin: round; }
+  .seam { fill: none; stroke: #14324f; stroke-width: 3; stroke-dasharray: 10 9; }
+  .water { fill: none; stroke: #8fc3dd; stroke-width: 3; stroke-dasharray: 16 12; opacity: .8; }
+  .wave { fill: none; stroke: #8fc3dd; stroke-width: 3; opacity: .5; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <p class="kicker">DIY sailing skiff · plans + cut files</p>
+    <h1>SIAM Skiff</h1>
+    <p class="tagline">Built simple. Designed smart.</p>
+    <p class="sub">Full-size cut files, verified dimensions and a step-by-step assembly manual — build it yourself.</p>
+  </div>
+  <div class="badge">boosty.to/siam_sail</div>
+  <div class="art">
+    <svg viewBox="0 0 640 440" aria-hidden="true">
+      <path class="sail" d="M328 74 C 388 66, 452 60, 506 58 L 498 222 C 442 226, 382 232, 324 236 Z"/>
+      <path class="spar" d="M324 236 L 498 222"/>
+      <path class="spar" d="M328 74 L 506 58"/>
+      <path class="mast" d="M402 44 L 394 300"/>
+      <path class="hull" d="M80 262 C 240 248, 430 244, 588 256 L 604 272 C 556 340, 420 356, 250 350 C 172 347, 116 340, 80 332 Z"/>
+      <path class="seam" d="M106 300 C 250 292, 430 290, 574 296"/>
+      <path class="water" d="M30 396 L 610 396"/>
+      <path class="wave" d="M60 424 q 30 -12 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>
+    </svg>
+  </div>
+</body>
+</html>

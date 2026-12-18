@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Static multi-language landing page for the SIAM Skiff plan package.
+
+Standard library only:  python3 build.py  ->  dist/
+"""
+import html
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+from string import Template
+
+# SET THIS to the real public domain before publishing (canonical/OG/sitemap).
+SITE_URL = "https://siam-sail.github.io"
+
+BOOSTY = "https://boosty.to/siam_sail"
+YOUTUBE = "https://www.youtube.com/@AntonVTR"
+VIDEO = "https://www.youtube.com/watch?v=CDJL7FmJNDE"
+VIDEO_EMBED = "https://www.youtube-nocookie.com/embed/CDJL7FmJNDE"
+PLAYLIST = "https://www.youtube.com/playlist?list=PLKAQDOfJk0VubXp2ZEDzwft_SSBFXmk9C"
+
+BASE = Path(__file__).parent
+OUT = BASE / "dist"
+X_DEFAULT = "en"
+
+
+def load_content():
+    files = sorted((BASE / "content").glob("*.json"))
+    content = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in files}
+    assert X_DEFAULT in content, f"missing {X_DEFAULT}.json"
+    return content
+
+
+def head_extra(lang, content):
+    rows = [f'<link rel="alternate" hreflang="{X_DEFAULT}" href="{SITE_URL}/">']
+    for code in content:
+        if code == X_DEFAULT:
+            continue
+        rows.append(
+            f'<link rel="alternate" hreflang="{code}" href="{SITE_URL}/{code}/">'
+        )
+    rows.append(f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">')
+    return "\n".join(rows)
+
+
+def lang_links(lang, content):
+    out = []
+    for code, data in content.items():
+        prefix = "" if lang == X_DEFAULT else "../"
+        if code == lang:
+            href = "./"
+        elif code == X_DEFAULT:
+            href = prefix or "./"
+        else:
+            href = prefix + code + "/"
+        current = ' aria-current="true"' if code == lang else ""
+        out.append(
+            f'<a href="{href}" hreflang="{code}" lang="{code}"{current}>'
+            f"{code.upper()}</a>"
+        )
+    return "\n    ".join(out)
+
+
+def jsonld(lang, content):
+    en = content[X_DEFAULT]
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": f"{SITE_URL}/#website",
+            "url": f"{SITE_URL}/",
+            "name": "Siam Sail",
+            "inLanguage": list(content),
+        },
+        {
+            "@type": "Product",
+            "name": "SIAM Skiff — DIY boat plans",
+            "description": en["description"],
+            "category": "Boat building plans",
+            "url": f"{SITE_URL}/",
+            "image": f"{SITE_URL}/assets/og.png",
+            "brand": {"@type": "Brand", "name": "Siam Sail"},
+            "offers": {"@type": "Offer", "url": BOOSTY},
+        },
+        {
+            "@type": "FAQPage",
+            "url": f"{SITE_URL}/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": en[f"q{i}"],
+                    "acceptedAnswer": {"@type": "Answer", "text": en[f"a{i}"]},
+                }
+                for i in (1, 2, 3, 4)
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph},
+                      ensure_ascii=False)
+
+
+def sitemap(content):
+    today = date.today().isoformat()
+    urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{c}/" for c in content if c != X_DEFAULT]
+    rows = "\n".join(
+        f"  <url><loc>{u}</loc><lastmod>{today}</lastmod>"
+        f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/></url>'
+        for u in urls
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        f"{rows}\n</urlset>\n"
+    )
+
+
+def main():
+    content = load_content()
+    template = Template((BASE / "template.html").read_text(encoding="utf-8"))
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(BASE / "assets", OUT / "assets")
+
+    for lang, data in content.items():
+        prefix = "" if lang == X_DEFAULT else "../"
+        canonical = f"{SITE_URL}/" if lang == X_DEFAULT else f"{SITE_URL}/{lang}/"
+        # content strings and URLs get attribute-escaped; the three HTML/JSON
+        # fragments below are emitted verbatim
+        page = {k: html.escape(str(v), quote=True) for k, v in data.items()}
+        page.update(
+            root=prefix,
+            canonical=html.escape(canonical, quote=True),
+            og_image=html.escape(f"{SITE_URL}/assets/og.png", quote=True),
+            boosty=html.escape(BOOSTY, quote=True),
+            youtube=html.escape(YOUTUBE, quote=True),
+            video=html.escape(VIDEO, quote=True),
+            video_embed=html.escape(VIDEO_EMBED, quote=True),
+            playlist_url=html.escape(PLAYLIST, quote=True),
+            head_extra=head_extra(lang, content),
+            lang_links=lang_links(lang, content),
+            jsonld=jsonld(lang, content),
+        )
+        out_html = template.substitute(**page)
+        target = OUT if lang == X_DEFAULT else OUT / lang
+        target.mkdir(exist_ok=True)
+        (target / "index.html").write_text(out_html, encoding="utf-8")
+
+    (OUT / "sitemap.xml").write_text(sitemap(content), encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    print(f"built {len(content)} languages -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
