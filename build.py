@@ -125,11 +125,6 @@ def main():
     OUT.mkdir()
     shutil.copytree(BASE / "assets", OUT / "assets")
 
-    # A/B variant A — the previous design, served beside the current one
-    ab = BASE / "ab" / "design-a"
-    if ab.exists():
-        shutil.copytree(ab, OUT / "design-a", dirs_exist_ok=True)
-
     for lang, data in content.items():
         prefix = "" if lang == X_DEFAULT else "../"
         canonical = f"{SITE_URL}/" if lang == X_DEFAULT else f"{SITE_URL}/{lang}/"
@@ -159,7 +154,29 @@ def main():
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"built {len(content)} languages -> {OUT}")
+
+    # A/B variants of the whole site: /a/ = the previous design (static
+    # snapshot of the `design-a` tag), /b/ = this build. Both are noindex
+    # copies for the visual test; / and /<lang>/ stay canonical and indexed.
+    ab = BASE / "ab" / "design-a"
+    if ab.exists():
+        shutil.copytree(ab, OUT / "a", dirs_exist_ok=True)
+    shutil.copytree(
+        OUT,
+        OUT / "b",
+        ignore=shutil.ignore_patterns("a", "b", "design-a",
+                                      "sitemap.xml", "robots.txt"),
+    )
+    for page in sorted((OUT / "b").rglob("index.html")):
+        text = page.read_text(encoding="utf-8")
+        if 'name="robots"' not in text:
+            page.write_text(
+                text.replace("<head>",
+                             '<head>\n<meta name="robots" content="noindex">',
+                             1),
+                encoding="utf-8",
+            )
+    print(f"built {len(content)} languages -> {OUT} (+ A/B /a/ and /b/)")
 
 
 if __name__ == "__main__":

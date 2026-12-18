@@ -47,25 +47,31 @@ sitemap pick it up automatically.
 - JSON-LD: `WebSite`, `Product` (offers URL → Boosty), `FAQPage` matching the
   visible FAQ
 - semantic sections, one `h1`, descriptive link text, lazy-loaded video
-- the only script is the theme toggle + a scroll reveal (no dependencies, no cookies)
+- the only scripts are the theme toggle, a scroll reveal and the 3D wire
+  model (no dependencies, no cookies)
 - `sitemap.xml`, `robots.txt`
 
 ## A/B — current vs previous design
 
 | variant | design | where |
 |---|---|---|
-| **B — current** | editorial Split Studio: masthead, spec sheet, Literata | `/` |
-| **A — previous** | photo hero, feature cards, system sans | `/design-a/` |
+| **B — current** | editorial Split Studio: masthead, spec sheet, Literata | `/b/` (copy of `/`) |
+| **A — previous** | photo hero, feature cards, system sans | `/a/` |
 
-- Both are served from the same site. Variant A is a static snapshot in
-  `ab/design-a/` (rebuilt from the `design-a` tag) and is marked `noindex`, so
-  the test never competes with the live page in search results.
+- Both are served from the same site at the same path in every language:
+  `/a/` and `/b/`, `/a/ru/` and `/b/ru/`, … — open the two URLs side by side
+  to compare the designs.
+- Variant A is a static snapshot in `ab/design-a/` (rebuilt from the `design-a`
+  tag); variant B is the freshly built site copied aside. Both are marked
+  `noindex`, so the test never competes with the live pages in search results;
+  `/` and `/<lang>/` stay canonical and indexed.
 - Git tags **`design-a`** (commit `265df11`) and **`design-b`** (`881d4ac`) pin
   each design: `git show design-a:assets/style.css` to inspect either, or
   `git checkout design-a` to run it locally.
-- To run the test, split traffic between `/` and `/design-a/` (ad set, link, or
+- To run the test, split traffic between `/a/` and `/b/` (ad set, link, or
   redirect) and compare clicks on the Boosty CTA.
-- `build.py` copies `ab/design-a/` into `dist/design-a/` on every build.
+- `build.py` copies `ab/design-a/` into `dist/a/` and the built site into
+  `dist/b/` on every build.
 
 ## Design
 
@@ -83,12 +89,29 @@ Editorial / newsprint system, built with the Hallmark rules:
   side view with a single balanced lug sail, sail · mast · hull only, no
   rigging clutter. Layout B: mark left, `Siam Sail` right, the acronym
   *Simple · Ingenious · Agile · Modern* underneath (dropped on phones).
-- **Sections** — spec-sheet rows instead of feature cards, `01–04` margin
+- **Sections** — spec-sheet rows instead of feature cards, `01–05` margin
   numerals for section heads, hairline rules, a navy buy band.
 - **Motion** — one staggered fade-up on scroll, disabled under
   `prefers-reduced-motion`; content stays visible without JavaScript.
 - Contrast is checked in both themes (body text ≥ 6.8:1), hit targets ≥ 44 px
   on phones, no horizontal scroll down to 320 px.
+
+## 3D wire model
+
+Section `01` shows the hull as a wireframe on a **transparent canvas**: no
+backdrop, fog, ground or grid — the page's own background (paper or tint,
+light or dark) shows straight through, and the line colour flips with the
+theme.
+
+- `assets/wire.js` — dependency-free canvas renderer: perspective camera,
+  far-to-near paint order, drag to rotate, re-fits the frame on resize and
+  on every rotation so the hull never clips.
+- `assets/boat-wire.json` — one closed outer contour per flat panel (4
+  panels, ~660 points, 14 KB): no holes, no second skin, no thickness lines.
+- `python3 make_wire.py` regenerates the JSON from the CAD body cache through
+  `../scripts/kit_service_web.py` (read-only), with the same invisible
+  distortion the CNC kit viewer serves, and asserts that no internal
+  identifier reaches the shipped file.
 
 ## Light / dark theme
 
@@ -135,8 +158,9 @@ no analytics unless you add them.
 
 ```
 build.py        generator (SITE_URL and outbound URLs live here)
+make_wire.py    regenerates assets/boat-wire.json from the CAD body cache
 template.html   one page template, all sections
 content/        translation dictionaries, one JSON per language
-assets/         style.css, favicon.svg, og.html + og.png
+assets/         style.css, wire.js + boat-wire.json, favicon.svg, og.html + og.png
 dist/           generated site (committed, ready to publish)
 ```
