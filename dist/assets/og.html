@@ -8,58 +8,45 @@
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #14324f; color: #f7f4ee;
-    display: flex; align-items: center; gap: 40px;
-    padding: 0 70px; position: relative;
+    background: #0b111a; position: relative;
   }
-  body::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-    height: 12px; background: #b4653a;
+  .bg { position: absolute; inset: 0; background: url(og-bg.jpg) center / cover no-repeat; }
+  .shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(6,12,20,.86) 0%, rgba(6,12,20,.62) 48%, rgba(6,12,20,.15) 100%);
   }
-  .copy { flex: 1.05; }
+  .txt { position: absolute; left: 74px; top: 84px; right: 74px; }
   .kicker {
-    text-transform: uppercase; letter-spacing: .14em; font-size: 20px;
-    font-weight: 700; color: #e8a37c; margin: 0 0 22px;
+    font-size: 30px; font-weight: 800; letter-spacing: .22em;
+    color: #fff; opacity: .92; margin: 0 0 24px;
   }
-  h1 { font-size: 96px; line-height: 1; margin: 0 0 14px; letter-spacing: -0.03em; }
-  .tagline { font-size: 40px; font-weight: 600; color: #8fc3dd; margin: 0 0 26px; }
-  .sub { font-size: 27px; line-height: 1.45; color: #cfd9e3; margin: 0; max-width: 30ch; }
+  .big {
+    font-size: 132px; font-weight: 900; font-style: italic; line-height: .95;
+    color: #fff; margin: 0; letter-spacing: -.01em;
+    text-shadow: 6px 0 0 #000, -6px 0 0 #000, 0 6px 0 #000, 0 -6px 0 #000,
+                 6px 6px 0 #000, -6px -6px 0 #000, 6px -6px 0 #000, -6px 6px 0 #000;
+  }
+  .sub {
+    font-size: 47px; font-weight: 900; font-style: italic; color: #ffd400;
+    margin: 26px 0 0;
+    text-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000,
+                 4px 4px 0 #000, -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000;
+  }
   .badge {
-    position: absolute; right: 70px; top: 46px;
-    border: 2px solid #b4653a; color: #e8a37c;
-    border-radius: 999px; padding: 10px 24px;
-    font-size: 21px; font-weight: 700; letter-spacing: .04em;
+    position: absolute; left: 74px; bottom: 66px;
+    background: #ffd400; color: #10151c;
+    font-weight: 900; font-size: 33px; padding: 15px 26px; border-radius: 10px;
   }
-  .art { flex: .95; }
-  .art svg { width: 100%; height: auto; display: block; }
-  .sail { fill: #f7f4ee; stroke: #f7f4ee; stroke-width: 3; }
-  .spar { fill: none; stroke: #b4653a; stroke-width: 7; stroke-linecap: round; }
-  .mast { fill: none; stroke: #f7f4ee; stroke-width: 7; stroke-linecap: round; }
-  .hull { fill: none; stroke: #f7f4ee; stroke-width: 5; stroke-linejoin: round; }
-  .sheer { fill: none; stroke: #f7f4ee; stroke-width: 2.5; opacity: .5; }
-  .water { fill: none; stroke: #8fc3dd; stroke-width: 2.5; stroke-dasharray: 16 12; opacity: .8; }
-  .wave { fill: none; stroke: #8fc3dd; stroke-width: 2.5; opacity: .5; }
 </style>
 </head>
 <body>
-  <div class="copy">
-    <p class="kicker">DIY sailing skiff · plans + cut files</p>
-    <h1>SIAM Skiff</h1>
-    <p class="tagline">Built simple. Designed smart.</p>
-    <p class="sub">Full-size cut files, verified dimensions and a step-by-step assembly manual — build it yourself.</p>
+  <div class="bg"></div>
+  <div class="shade"></div>
+  <div class="txt">
+    <p class="kicker">DIY SAILING SKIFF</p>
+    <h1 class="big">SIAM SKIFF</h1>
+    <p class="sub">BOAT PLANS + FULL-SIZE CUT FILES</p>
   </div>
   <div class="badge">boosty.to/siam_sail</div>
-  <div class="art">
-    <svg viewBox="0 0 640 440" aria-hidden="true">
-      <path class="sail" d="M330 78 C 390 70, 452 64, 504 62 L 496 224 C 440 228, 380 234, 326 238 Z"/>
-      <path class="spar" d="M326 238 L 496 224"/>
-      <path class="spar" d="M330 78 L 504 62"/>
-      <path class="mast" d="M404 56 L 396 330"/>
-      <path class="hull" d="M86 258 C 236 246, 424 240, 578 252 L 604 270 C 570 326, 436 350, 262 346 C 180 344, 120 336, 86 328 Z"/>
-      <path class="sheer" d="M104 280 C 250 270, 430 266, 572 276"/>
-      <path class="water" d="M40 396 L 604 396"/>
-      <path class="wave" d="M80 424 q 30 -12 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>
-    </svg>
-  </div>
 </body>
 </html>
