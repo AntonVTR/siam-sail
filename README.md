@@ -46,9 +46,16 @@ sitemap pick it up automatically.
 - Open Graph and Twitter card tags, `og:image` 1200×630
 - JSON-LD: `WebSite`, `Product` (offers URL → Boosty), `FAQPage` matching the
   visible FAQ
-- semantic sections, one `h1`, descriptive link text, lazy-loaded video,
-  no render-blocking JS (the page has none)
+- semantic sections, one `h1`, descriptive link text, lazy-loaded video
+- the only script is a ~10-line theme toggle (no dependencies, no cookies)
 - `sitemap.xml`, `robots.txt`
+
+## Light / dark theme
+
+Dark palette follows `prefers-color-scheme` by default; the sun button in the
+header switches explicitly and remembers the choice in `localStorage`
+(no flash: an inline head script applies the stored theme before first paint).
+Palette lives in the CSS custom properties at the top of `assets/style.css`.
 
 ## The OG / share image
 

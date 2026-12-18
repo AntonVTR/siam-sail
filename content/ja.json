@@ -46,5 +46,6 @@
   "buy_note": "決済は Boosty が処理します",
   "footer_about": "Siam Sail — DIY ボートの設計とオープンソースのセーリングツール。",
   "footer_links": "その他",
-  "rights": "© 2026 Siam Sail"
+  "rights": "© 2026 Siam Sail",
+  "theme_label": "配色テーマを切り替える"
 }

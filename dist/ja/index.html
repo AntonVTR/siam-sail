@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIAM Skiff — 実寸カットファイル付き DIY ボート設計図 | Siam Sail</title>
 <meta name="description" content="SIAM Skiff の設計図セットを購入：実寸の CNC カットファイル、検証済みの寸法、ステップごとの組み立てマニュアル。自分で作る、シンプルで軽くて沈まないセーリングスキフ。">
@@ -52,6 +53,9 @@
     <a href="../th/" hreflang="th" lang="th">TH</a>
     <a href="../zh/" hreflang="zh" lang="zh">ZH</a>
   </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="配色テーマを切り替える" title="配色テーマを切り替える">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+  </button>
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">Boosty で設計図を買う</a>
 </header>
 
@@ -72,15 +76,15 @@
   <div class="hero-art">
     <svg viewBox="0 0 640 440" role="img" aria-label="SIAM Skiff: シンプルに作る。賢く設計する。">
       <g class="art-sail">
-        <path d="M328 74 C 388 66, 452 60, 506 58 L 498 222 C 442 226, 382 232, 324 236 Z"/>
-        <path d="M324 236 L 498 222" class="art-boom"/>
-        <path d="M328 74 L 506 58" class="art-yard"/>
+        <path d="M330 78 C 390 70, 452 64, 504 62 L 496 224 C 440 228, 380 234, 326 238 Z"/>
+        <path d="M326 238 L 496 224" class="art-boom"/>
+        <path d="M330 78 L 504 62" class="art-yard"/>
       </g>
-      <path class="art-mast" d="M402 44 L 394 300"/>
-      <path class="art-hull" d="M80 262 C 240 248, 430 244, 588 256 L 604 272 C 556 340, 420 356, 250 350 C 172 347, 116 340, 80 332 Z"/>
-      <path class="art-seam" d="M106 300 C 250 292, 430 290, 574 296"/>
-      <path class="art-water" d="M30 396 L 610 396"/>
-      <path class="art-wave" d="M60 424 q 30 -12 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>
+      <path class="art-mast" d="M404 56 L 396 330"/>
+      <path class="art-hull" d="M86 258 C 236 246, 424 240, 578 252 L 604 270 C 570 326, 436 350, 262 346 C 180 344, 120 336, 86 328 Z"/>
+      <path class="art-sheer" d="M104 280 C 250 270, 430 266, 572 276"/>
+      <path class="art-water" d="M40 396 L 604 396"/>
+      <path class="art-wave" d="M80 424 q 30 -12 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0"/>
     </svg>
   </div>
 </section>
@@ -165,6 +169,17 @@
     <a href="https://www.youtube.com/playlist?list=PLKAQDOfJk0VubXp2ZEDzwft_SSBFXmk9C" rel="noopener" target="_blank">プレイリストを開く</a>
   </nav>
 </footer>
+
+<script>
+document.getElementById("themeToggle").addEventListener("click", function () {
+  var el = document.documentElement;
+  var dark = el.getAttribute("data-theme") === "dark" ||
+    (!el.hasAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = dark ? "light" : "dark";
+  el.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+</script>
 
 </body>
 </html>
