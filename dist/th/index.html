@@ -96,10 +96,28 @@
   </div>
 </section>
 
-<section class="section" id="what">
+<section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
       <span class="s-num" aria-hidden="true">01</span>
+      <div>
+        <h2>แผ่นแบน ประกอบเป็น 3D</h2>
+        <p class="lede">ทุกชิ้นของตัวเรือเป็นแผ่นแบน นี่คือเรือทั้งลำในมุมของไฟล์ตัด — เส้นขอบนอกของแต่ละแผ่น เส้นเดียวต่อขอบ ไม่มีรูและไม่มีความหนา ลากเพื่อหมุน</p>
+      </div>
+    </div>
+    <figure class="wire reveal" id="wire">
+      <canvas id="wireCanvas" role="img" aria-label="โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล"></canvas>
+      <figcaption>โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล</figcaption>
+      <p class="wire__msg" id="wireMsg" hidden>ดูแบบ 3D ไม่ได้</p>
+      <noscript><p class="wire__msg">ดูแบบ 3D ไม่ได้</p></noscript>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>คุณได้อะไรบ้าง</h2>
         <p class="lede">ทุกอย่างระหว่างการดาวน์โหลดกับเรือที่ลอยอยู่ในน้ำ</p>
@@ -117,7 +135,7 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
+      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>ทำงานอย่างไร</h2></div>
     </div>
     <ol class="steps reveal">
@@ -128,11 +146,27 @@
   </div>
 </section>
 
-<section class="section" id="proof">
+<section class="section" id="assembly">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">04</span>
+      <div>
+        <h2>ดูการประกอบ</h2>
+        <p class="lede">ลำดับขั้นตอนตัวเลขจากคู่มือ เริ่มจากโครงและกั้นห้องก่อน ตามด้วยแผ่นตัวถัง แล้วดาดฟ้า — เหมือนลำดับที่คุณทำบนโต๊ะทำงาน</p>
+      </div>
+    </div>
+    <figure class="frame frame--anim reveal">
+      <img src="../assets/assembly-animation.gif" alt="ลำดับการประกอบจากคู่มือ: โครงและกั้นห้อง แผ่นตัวถัง ดาดฟ้า ทีละขั้น" width="1000" height="660" loading="lazy">
+      <figcaption>ลำดับการประกอบจากคู่มือ: โครงและกั้นห้อง แผ่นตัวถัง ดาดฟ้า ทีละขั้น</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--alt" id="proof">
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">03</span>
+        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>พิสูจน์แล้ว ไม่ใช่แค่สัญญา</h2>
           <p class="lede">ดีไซน์นี้ถูกสร้าง ถูกแล่น และออกทริปจริงมาแล้ว — ดูภาพยนตร์หลักและทริปชายฝั่งหลายวัน</p>
@@ -150,10 +184,10 @@
   </div>
 </section>
 
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
+      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>คำถาม</h2></div>
     </div>
     <div class="faq reveal">
@@ -226,6 +260,7 @@
   }
 })();
 </script>
+<script src="../assets/wire.js" defer></script>
 
 </body>
 </html>

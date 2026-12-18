@@ -96,10 +96,28 @@
   </div>
 </section>
 
-<section class="section" id="what">
+<section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
       <span class="s-num" aria-hidden="true">01</span>
+      <div>
+        <h2>平面切割，3D 组装</h2>
+        <p class="lede">船体的每个部件都是平板：这就是切割文件眼中的整条船 —— 每块板的外轮廓，每条边一条线，不含孔和厚度。拖动可旋转。</p>
+      </div>
+    </div>
+    <figure class="wire reveal" id="wire">
+      <canvas id="wireCanvas" role="img" aria-label="与数控切割相同的轮廓 —— 没有重绘，也没有缩放。"></canvas>
+      <figcaption>与数控切割相同的轮廓 —— 没有重绘，也没有缩放。</figcaption>
+      <p class="wire__msg" id="wireMsg" hidden>无法显示 3D 视图。</p>
+      <noscript><p class="wire__msg">无法显示 3D 视图。</p></noscript>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>你会得到什么</h2>
         <p class="lede">从下载到船只下水之间的一切。</p>
@@ -117,7 +135,7 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
+      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>如何开始</h2></div>
     </div>
     <ol class="steps reveal">
@@ -128,11 +146,27 @@
   </div>
 </section>
 
-<section class="section" id="proof">
+<section class="section" id="assembly">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">04</span>
+      <div>
+        <h2>看它怎么装起来</h2>
+        <p class="lede">手册中的编号步骤，按建造顺序进行——先骨架和舱壁，再船体板材，最后甲板。和你在工作台上的顺序一样。</p>
+      </div>
+    </div>
+    <figure class="frame frame--anim reveal">
+      <img src="../assets/assembly-animation.gif" alt="手册中的组装顺序：骨架与舱壁、船体板材、甲板，一步步完成。" width="1000" height="660" loading="lazy">
+      <figcaption>手册中的组装顺序：骨架与舱壁、船体板材、甲板，一步步完成。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--alt" id="proof">
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">03</span>
+        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>是验证过的，不是承诺</h2>
           <p class="lede">这个设计已经造出来、出过海、跑过长途航线——看看正片和一次多日沿岸航行。</p>
@@ -150,10 +184,10 @@
   </div>
 </section>
 
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
+      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>常见问题</h2></div>
     </div>
     <div class="faq reveal">
@@ -226,6 +260,7 @@
   }
 })();
 </script>
+<script src="../assets/wire.js" defer></script>
 
 </body>
 </html>

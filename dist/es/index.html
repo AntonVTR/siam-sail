@@ -96,10 +96,28 @@
   </div>
 </section>
 
-<section class="section" id="what">
+<section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
       <span class="s-num" aria-hidden="true">01</span>
+      <div>
+        <h2>Cortado plano, montado en 3D</h2>
+        <p class="lede">Cada parte del casco es una lámina plana: así se ve el barco completo tal como lo ven los archivos de corte — el contorno exterior de cada panel, una línea por borde, sin agujeros ni espesor. Arrastra para girar.</p>
+      </div>
+    </div>
+    <figure class="wire reveal" id="wire">
+      <canvas id="wireCanvas" role="img" aria-label="Los mismos perfiles que corta la CNC: nada redibujado ni escalado."></canvas>
+      <figcaption>Los mismos perfiles que corta la CNC: nada redibujado ni escalado.</figcaption>
+      <p class="wire__msg" id="wireMsg" hidden>Vista 3D no disponible.</p>
+      <noscript><p class="wire__msg">Vista 3D no disponible.</p></noscript>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>Qué recibes</h2>
         <p class="lede">Todo lo que hay entre la descarga y el barco en el agua.</p>
@@ -117,7 +135,7 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
+      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>Cómo funciona</h2></div>
     </div>
     <ol class="steps reveal">
@@ -128,11 +146,27 @@
   </div>
 </section>
 
-<section class="section" id="proof">
+<section class="section" id="assembly">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">04</span>
+      <div>
+        <h2>Míralo montarse</h2>
+        <p class="lede">Los pasos numerados del manual en el orden de construcción: primero cuadernas y barrotas, después los paneles del casco, después la cubierta — la misma secuencia que sigues en el taller.</p>
+      </div>
+    </div>
+    <figure class="frame frame--anim reveal">
+      <img src="../assets/assembly-animation.gif" alt="Secuencia de montaje del manual: cuadernas y barrotas, paneles del casco, cubierta — paso a paso." width="1000" height="660" loading="lazy">
+      <figcaption>Secuencia de montaje del manual: cuadernas y barrotas, paneles del casco, cubierta — paso a paso.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--alt" id="proof">
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">03</span>
+        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>Probado, no prometido</h2>
           <p class="lede">El diseño ya está construido, navegado y hecho en travesías reales: mira la película principal y una travesía costera de varios días.</p>
@@ -150,10 +184,10 @@
   </div>
 </section>
 
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
+      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>Preguntas</h2></div>
     </div>
     <div class="faq reveal">
@@ -226,6 +260,7 @@
   }
 })();
 </script>
+<script src="../assets/wire.js" defer></script>
 
 </body>
 </html>

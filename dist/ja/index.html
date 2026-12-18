@@ -96,10 +96,28 @@
   </div>
 </section>
 
-<section class="section" id="what">
+<section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
       <span class="s-num" aria-hidden="true">01</span>
+      <div>
+        <h2>平面部材を、3Dで組み立てる</h2>
+        <p class="lede">船体のすべての部材は平らな板材です。これは切断ファイルが見るそのままのボート — 各パネルの外形線だけ、エッジごとに1本の線、穴と厚みは省略しています。ドラッグで回転します。</p>
+      </div>
+    </div>
+    <figure class="wire reveal" id="wire">
+      <canvas id="wireCanvas" role="img" aria-label="CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。"></canvas>
+      <figcaption>CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。</figcaption>
+      <p class="wire__msg" id="wireMsg" hidden>3Dビューを表示できません。</p>
+      <noscript><p class="wire__msg">3Dビューを表示できません。</p></noscript>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>セットの内容</h2>
         <p class="lede">ダウンロードから、水に浮かぶボートまで。</p>
@@ -117,7 +135,7 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
+      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>進め方</h2></div>
     </div>
     <ol class="steps reveal">
@@ -128,11 +146,27 @@
   </div>
 </section>
 
-<section class="section" id="proof">
+<section class="section" id="assembly">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="s-num" aria-hidden="true">04</span>
+      <div>
+        <h2>組み立ての様子</h2>
+        <p class="lede">マニュアルの番号付きステップを組み立て順に。先にフレームとバルクヘッド、次に船体パネル、最後にデッキ。作業台で進めるのと同じ流れです。</p>
+      </div>
+    </div>
+    <figure class="frame frame--anim reveal">
+      <img src="../assets/assembly-animation.gif" alt="マニュアルの組み立てシーケンス:フレームとバルクヘッド、船体パネル、デッキを順番に。" width="1000" height="660" loading="lazy">
+      <figcaption>マニュアルの組み立てシーケンス:フレームとバルクヘッド、船体パネル、デッキを順番に。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--alt" id="proof">
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">03</span>
+        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>約束ではなく、実証済み</h2>
           <p class="lede">このデザインは実際に作られ、走り、長距離クルーズをしています。本編フィルムと複数日の沿岸クルーズをご覧ください。</p>
@@ -150,10 +184,10 @@
   </div>
 </section>
 
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
+      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>よくある質問</h2></div>
     </div>
     <div class="faq reveal">
@@ -226,6 +260,7 @@
   }
 })();
 </script>
+<script src="../assets/wire.js" defer></script>
 
 </body>
 </html>
