@@ -110,6 +110,14 @@ a { color: var(--sea); }
 .theme-toggle:hover { background: var(--line); }
 .theme-toggle:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+/* sun in light, moon in dark — same pattern as the wire__static swap */
+.theme-toggle .i-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: inline; }
+}
 
 .btn {
   display: inline-block;
@@ -194,7 +202,11 @@ a { color: var(--sea); }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
 }
-.steps li { position: relative; padding-left: 0; }
+.steps li {
+  position: relative; padding: 1.25rem 1.3rem;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
 .steps p { color: var(--muted); font-size: .95rem; }
 .num {
   display: inline-flex; align-items: center; justify-content: center;
