@@ -175,8 +175,6 @@ a:hover { color: var(--color-heading); }
   color: var(--color-heading); text-decoration: none;
 }
 .wordmark__text { display: flex; flex-direction: column; line-height: 1.05; }
-/* stretch "Siam Sail" edge to edge so it aligns with the acronym below */
-.wordmark__name { text-align: justify; text-align-last: justify; }
 .wordmark__acronym {
   font-family: var(--font-body); font-weight: 600;
   font-size: .6rem; letter-spacing: .17em; text-transform: uppercase;
