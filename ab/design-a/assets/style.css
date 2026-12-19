@@ -167,7 +167,12 @@ a { color: var(--sea); }
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.section-alt > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.section-alt > * {
+  /* same content width as .section gives its children, at every viewport:
+     alt sections pad on the section, regular sections pad on the box */
+  max-width: calc(var(--max) - 2 * clamp(1rem, 4vw, 2.5rem));
+  margin-left: auto; margin-right: auto;
+}
 
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -185,7 +190,7 @@ a { color: var(--sea); }
 }
 
 .steps {
-  list-style: none; margin: 2rem 0 0; padding: 0;
+  list-style: none; margin: 2rem auto 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
 }
@@ -272,7 +277,7 @@ a { color: var(--sea); }
    The static SVG picture loads first and stays when the live view cannot
    run (no JS, no canvas, geometry unreachable); wire.js only adds .is-3d. */
 .wire {
-  position: relative; margin: 0;
+  position: relative; margin: 0 auto;      /* centered like the text column */
   border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; aspect-ratio: 16 / 9; background: transparent;
 }
