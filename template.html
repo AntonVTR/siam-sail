@@ -222,6 +222,25 @@ $head_extra
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
+  /* Track "Siam Sail" letter-spacing so both edges meet the acronym line —
+     even glyph spacing instead of one big justified word gap, re-fit on font
+     load and resize so it aligns at every viewport. */
+  function fitWordmark() {
+    var n = document.querySelector(".wordmark__name");
+    if (!n || !n.parentElement) return;
+    n.style.letterSpacing = "";
+    var base = parseFloat(getComputedStyle(n).letterSpacing) || 0;
+    var range = document.createRange();
+    range.selectNodeContents(n);
+    var ink = range.getBoundingClientRect().width;
+    var chars = n.textContent.length;
+    var fit = base + (n.parentElement.clientWidth - ink) / chars;
+    n.style.letterSpacing = (chars && fit > base ? fit : base) + "px";
+  }
+  fitWordmark();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordmark);
+  addEventListener("resize", fitWordmark);
+
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
