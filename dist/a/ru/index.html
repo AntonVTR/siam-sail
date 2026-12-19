@@ -88,10 +88,9 @@
   <h2>Плоские детали, собранные в 3D</h2>
   <p class="lead">Каждая деталь корпуса — плоский лист: вот вся лодка так, как её видят файлы раскроя — внешний контур каждой панели, одна линия на ребро, без отверстий и толщины. Потяните мышью, чтобы повернуть.</p>
   <figure class="wire" id="wire">
+    <div class="wire__static" role="img" aria-label="Те же профили, что режет ЧПУ, — ничего не перерисовано и не масштабировано."></div>
     <canvas id="wireCanvas" role="img" aria-label="Те же профили, что режет ЧПУ, — ничего не перерисовано и не масштабировано."></canvas>
     <figcaption>Те же профили, что режет ЧПУ, — ничего не перерисовано и не масштабировано.</figcaption>
-    <p class="wire__msg" id="wireMsg" hidden>3D-вид недоступен.</p>
-    <noscript><p class="wire__msg">3D-вид недоступен.</p></noscript>
   </figure>
 </section>
 
@@ -186,6 +185,7 @@
 </footer>
 
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

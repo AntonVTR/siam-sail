@@ -61,11 +61,8 @@
     </div>
     <div class="masthead__main">
       <a class="wordmark" href="../">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
+        <img class="mark mark--light" src="../assets/logo/logo-boat.svg" alt="" width="704" height="636">
+        <img class="mark mark--dark" src="../assets/logo/logo-boat-reverse.svg" alt="" width="704" height="636">
         <span class="wordmark__text">
           <span class="wordmark__name">Siam&nbsp;Sail</span>
           <span class="wordmark__acronym">Simple · Ingenious · Agile · Modern</span>
@@ -100,17 +97,15 @@
 <section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">01</span>
       <div>
         <h2>平面部材を、3Dで組み立てる</h2>
         <p class="lede">船体のすべての部材は平らな板材です。これは切断ファイルが見るそのままのボート — 各パネルの外形線だけ、エッジごとに1本の線、穴と厚みは省略しています。ドラッグで回転します。</p>
       </div>
     </div>
     <figure class="wire reveal" id="wire">
+      <div class="wire__static" role="img" aria-label="CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。"></div>
       <canvas id="wireCanvas" role="img" aria-label="CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。"></canvas>
       <figcaption>CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。</figcaption>
-      <p class="wire__msg" id="wireMsg" hidden>3Dビューを表示できません。</p>
-      <noscript><p class="wire__msg">3Dビューを表示できません。</p></noscript>
     </figure>
   </div>
 </section>
@@ -118,7 +113,6 @@
 <section class="section" id="what">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>セットの内容</h2>
         <p class="lede">ダウンロードから、水に浮かぶボートまで。</p>
@@ -136,7 +130,6 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>進め方</h2></div>
     </div>
     <ol class="steps reveal">
@@ -150,7 +143,6 @@
 <section class="section" id="assembly">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
       <div>
         <h2>組み立ての様子</h2>
         <p class="lede">マニュアルの番号付きステップを組み立て順に。先にフレームとバルクヘッド、次に船体パネル、最後にデッキ。作業台で進めるのと同じ流れです。</p>
@@ -167,7 +159,6 @@
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>約束ではなく、実証済み</h2>
           <p class="lede">このデザインは実際に作られ、走り、長距離クルーズをしています。本編フィルムと複数日の沿岸クルーズをご覧ください。</p>
@@ -188,7 +179,6 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>よくある質問</h2></div>
     </div>
     <div class="faq reveal">
@@ -201,6 +191,7 @@
 </section>
 
 <section class="buy" id="buy">
+  <img class="buy__logo" src="../assets/logo/logo-full-reverse.svg" alt="" width="706" height="1109">
   <div class="wrap buy__inner">
     <div class="buy__text reveal">
       <h2>設計図を買う</h2>
@@ -219,12 +210,8 @@
   <div class="wrap footer__inner">
     <div class="footer__brand">
       <a class="footer__mark" href="../">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
-        <span>Siam&nbsp;Sail</span>
+        <img class="mark mark--light" src="../assets/logo/logo-name.svg" alt="SIAM SKIFF" width="705" height="956">
+        <img class="mark mark--dark" src="../assets/logo/logo-name-reverse.svg" alt="" width="705" height="956">
       </a>
       <p class="footer__tag">Siam Sail — DIY ボートの設計とオープンソースのセーリングツール。</p>
     </div>
@@ -262,6 +249,7 @@
 })();
 </script>
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 
 </body>
 </html>

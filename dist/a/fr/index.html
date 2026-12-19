@@ -88,10 +88,9 @@
   <h2>Découpe à plat, assemblage en 3D</h2>
   <p class="lead">Chaque pièce de la coque est une plaque plane : voici le bateau entier tel que le voient les fichiers de découpe — le contour extérieur de chaque panneau, un trait par arête, sans trous ni épaisseur. Faites glisser pour tourner.</p>
   <figure class="wire" id="wire">
+    <div class="wire__static" role="img" aria-label="Les mêmes profils que découpe la commande numérique : rien de redessiné ni mis à l&#x27;échelle."></div>
     <canvas id="wireCanvas" role="img" aria-label="Les mêmes profils que découpe la commande numérique : rien de redessiné ni mis à l&#x27;échelle."></canvas>
     <figcaption>Les mêmes profils que découpe la commande numérique : rien de redessiné ni mis à l&#x27;échelle.</figcaption>
-    <p class="wire__msg" id="wireMsg" hidden>Vue 3D indisponible.</p>
-    <noscript><p class="wire__msg">Vue 3D indisponible.</p></noscript>
   </figure>
 </section>
 
@@ -186,6 +185,7 @@
 </footer>
 
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

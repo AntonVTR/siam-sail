@@ -88,10 +88,9 @@
   <h2>平面部材を、3Dで組み立てる</h2>
   <p class="lead">船体のすべての部材は平らな板材です。これは切断ファイルが見るそのままのボート — 各パネルの外形線だけ、エッジごとに1本の線、穴と厚みは省略しています。ドラッグで回転します。</p>
   <figure class="wire" id="wire">
+    <div class="wire__static" role="img" aria-label="CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。"></div>
     <canvas id="wireCanvas" role="img" aria-label="CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。"></canvas>
     <figcaption>CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。</figcaption>
-    <p class="wire__msg" id="wireMsg" hidden>3Dビューを表示できません。</p>
-    <noscript><p class="wire__msg">3Dビューを表示できません。</p></noscript>
   </figure>
 </section>
 
@@ -186,6 +185,7 @@
 </footer>
 
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

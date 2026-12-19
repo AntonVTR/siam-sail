@@ -88,10 +88,9 @@
   <h2>Cut flat, assembled in 3D</h2>
   <p class="lead">Every part of the hull is a flat sheet — this is the whole boat the way the cut files see it: the outer contour of each panel, one line per edge, holes and thickness left out. Drag to rotate.</p>
   <figure class="wire" id="wire">
+    <div class="wire__static" role="img" aria-label="The same profiles the CNC cuts — nothing redrawn, nothing scaled."></div>
     <canvas id="wireCanvas" role="img" aria-label="The same profiles the CNC cuts — nothing redrawn, nothing scaled."></canvas>
     <figcaption>The same profiles the CNC cuts — nothing redrawn, nothing scaled.</figcaption>
-    <p class="wire__msg" id="wireMsg" hidden>3D view unavailable.</p>
-    <noscript><p class="wire__msg">3D view unavailable.</p></noscript>
   </figure>
 </section>
 
@@ -186,6 +185,7 @@
 </footer>
 
 <script src="assets/wire.js" defer></script>
+<script src="assets/feedback.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

@@ -61,11 +61,8 @@
     </div>
     <div class="masthead__main">
       <a class="wordmark" href="../">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
+        <img class="mark mark--light" src="../assets/logo/logo-boat.svg" alt="" width="704" height="636">
+        <img class="mark mark--dark" src="../assets/logo/logo-boat-reverse.svg" alt="" width="704" height="636">
         <span class="wordmark__text">
           <span class="wordmark__name">Siam&nbsp;Sail</span>
           <span class="wordmark__acronym">Simple · Ingenious · Agile · Modern</span>
@@ -100,17 +97,15 @@
 <section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">01</span>
       <div>
         <h2>平面切割，3D 组装</h2>
         <p class="lede">船体的每个部件都是平板：这就是切割文件眼中的整条船 —— 每块板的外轮廓，每条边一条线，不含孔和厚度。拖动可旋转。</p>
       </div>
     </div>
     <figure class="wire reveal" id="wire">
+      <div class="wire__static" role="img" aria-label="与数控切割相同的轮廓 —— 没有重绘，也没有缩放。"></div>
       <canvas id="wireCanvas" role="img" aria-label="与数控切割相同的轮廓 —— 没有重绘，也没有缩放。"></canvas>
       <figcaption>与数控切割相同的轮廓 —— 没有重绘，也没有缩放。</figcaption>
-      <p class="wire__msg" id="wireMsg" hidden>无法显示 3D 视图。</p>
-      <noscript><p class="wire__msg">无法显示 3D 视图。</p></noscript>
     </figure>
   </div>
 </section>
@@ -118,7 +113,6 @@
 <section class="section" id="what">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>你会得到什么</h2>
         <p class="lede">从下载到船只下水之间的一切。</p>
@@ -136,7 +130,6 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>如何开始</h2></div>
     </div>
     <ol class="steps reveal">
@@ -150,7 +143,6 @@
 <section class="section" id="assembly">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
       <div>
         <h2>看它怎么装起来</h2>
         <p class="lede">手册中的编号步骤，按建造顺序进行——先骨架和舱壁，再船体板材，最后甲板。和你在工作台上的顺序一样。</p>
@@ -167,7 +159,6 @@
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>是验证过的，不是承诺</h2>
           <p class="lede">这个设计已经造出来、出过海、跑过长途航线——看看正片和一次多日沿岸航行。</p>
@@ -188,7 +179,6 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>常见问题</h2></div>
     </div>
     <div class="faq reveal">
@@ -201,6 +191,7 @@
 </section>
 
 <section class="buy" id="buy">
+  <img class="buy__logo" src="../assets/logo/logo-full-reverse.svg" alt="" width="706" height="1109">
   <div class="wrap buy__inner">
     <div class="buy__text reveal">
       <h2>购买图纸</h2>
@@ -219,12 +210,8 @@
   <div class="wrap footer__inner">
     <div class="footer__brand">
       <a class="footer__mark" href="../">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
-        <span>Siam&nbsp;Sail</span>
+        <img class="mark mark--light" src="../assets/logo/logo-name.svg" alt="SIAM SKIFF" width="705" height="956">
+        <img class="mark mark--dark" src="../assets/logo/logo-name-reverse.svg" alt="" width="705" height="956">
       </a>
       <p class="footer__tag">Siam Sail — DIY 船体设计与开源帆船工具。</p>
     </div>
@@ -262,6 +249,7 @@
 })();
 </script>
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 
 </body>
 </html>

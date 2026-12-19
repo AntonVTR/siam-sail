@@ -47,11 +47,8 @@ $head_extra
     </div>
     <div class="masthead__main">
       <a class="wordmark" href="$root">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
+        <img class="mark mark--light" src="${root}assets/logo/logo-boat.svg" alt="" width="704" height="636">
+        <img class="mark mark--dark" src="${root}assets/logo/logo-boat-reverse.svg" alt="" width="704" height="636">
         <span class="wordmark__text">
           <span class="wordmark__name">Siam&nbsp;Sail</span>
           <span class="wordmark__acronym">Simple · Ingenious · Agile · Modern</span>
@@ -86,17 +83,15 @@ $head_extra
 <section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">01</span>
       <div>
         <h2>$model_h</h2>
         <p class="lede">$model_p</p>
       </div>
     </div>
     <figure class="wire reveal" id="wire">
+      <div class="wire__static" role="img" aria-label="$model_caption"></div>
       <canvas id="wireCanvas" role="img" aria-label="$model_caption"></canvas>
       <figcaption>$model_caption</figcaption>
-      <p class="wire__msg" id="wireMsg" hidden>$model_na</p>
-      <noscript><p class="wire__msg">$model_na</p></noscript>
     </figure>
   </div>
 </section>
@@ -104,7 +99,6 @@ $head_extra
 <section class="section" id="what">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>$what_h</h2>
         <p class="lede">$what_lead</p>
@@ -122,7 +116,6 @@ $head_extra
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>$how_h</h2></div>
     </div>
     <ol class="steps reveal">
@@ -136,7 +129,6 @@ $head_extra
 <section class="section" id="assembly">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
       <div>
         <h2>$anim_h</h2>
         <p class="lede">$anim_p</p>
@@ -153,7 +145,6 @@ $head_extra
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>$proof_h</h2>
           <p class="lede">$proof_p</p>
@@ -174,7 +165,6 @@ $head_extra
 <section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>$faq_h</h2></div>
     </div>
     <div class="faq reveal">
@@ -187,6 +177,7 @@ $head_extra
 </section>
 
 <section class="buy" id="buy">
+  <img class="buy__logo" src="${root}assets/logo/logo-full-reverse.svg" alt="" width="706" height="1109">
   <div class="wrap buy__inner">
     <div class="buy__text reveal">
       <h2>$buy_h</h2>
@@ -205,12 +196,8 @@ $head_extra
   <div class="wrap footer__inner">
     <div class="footer__brand">
       <a class="footer__mark" href="$root">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
-        <span>Siam&nbsp;Sail</span>
+        <img class="mark mark--light" src="${root}assets/logo/logo-name.svg" alt="SIAM SKIFF" width="705" height="956">
+        <img class="mark mark--dark" src="${root}assets/logo/logo-name-reverse.svg" alt="" width="705" height="956">
       </a>
       <p class="footer__tag">$footer_about</p>
     </div>

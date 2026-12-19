@@ -88,10 +88,9 @@
   <h2>แผ่นแบน ประกอบเป็น 3D</h2>
   <p class="lead">ทุกชิ้นของตัวเรือเป็นแผ่นแบน นี่คือเรือทั้งลำในมุมของไฟล์ตัด — เส้นขอบนอกของแต่ละแผ่น เส้นเดียวต่อขอบ ไม่มีรูและไม่มีความหนา ลากเพื่อหมุน</p>
   <figure class="wire" id="wire">
+    <div class="wire__static" role="img" aria-label="โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล"></div>
     <canvas id="wireCanvas" role="img" aria-label="โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล"></canvas>
     <figcaption>โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล</figcaption>
-    <p class="wire__msg" id="wireMsg" hidden>ดูแบบ 3D ไม่ได้</p>
-    <noscript><p class="wire__msg">ดูแบบ 3D ไม่ได้</p></noscript>
   </figure>
 </section>
 
@@ -186,6 +185,7 @@
 </footer>
 
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

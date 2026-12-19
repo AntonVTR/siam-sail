@@ -88,10 +88,9 @@
   <h2>Cortado plano, montado en 3D</h2>
   <p class="lead">Cada parte del casco es una lámina plana: así se ve el barco completo tal como lo ven los archivos de corte — el contorno exterior de cada panel, una línea por borde, sin agujeros ni espesor. Arrastra para girar.</p>
   <figure class="wire" id="wire">
+    <div class="wire__static" role="img" aria-label="Los mismos perfiles que corta la CNC: nada redibujado ni escalado."></div>
     <canvas id="wireCanvas" role="img" aria-label="Los mismos perfiles que corta la CNC: nada redibujado ni escalado."></canvas>
     <figcaption>Los mismos perfiles que corta la CNC: nada redibujado ni escalado.</figcaption>
-    <p class="wire__msg" id="wireMsg" hidden>Vista 3D no disponible.</p>
-    <noscript><p class="wire__msg">Vista 3D no disponible.</p></noscript>
   </figure>
 </section>
 
@@ -186,6 +185,7 @@
 </footer>
 
 <script src="../assets/wire.js" defer></script>
+<script src="../assets/feedback.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

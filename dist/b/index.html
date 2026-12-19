@@ -61,11 +61,8 @@
     </div>
     <div class="masthead__main">
       <a class="wordmark" href="">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
+        <img class="mark mark--light" src="assets/logo/logo-boat.svg" alt="" width="704" height="636">
+        <img class="mark mark--dark" src="assets/logo/logo-boat-reverse.svg" alt="" width="704" height="636">
         <span class="wordmark__text">
           <span class="wordmark__name">Siam&nbsp;Sail</span>
           <span class="wordmark__acronym">Simple · Ingenious · Agile · Modern</span>
@@ -100,17 +97,15 @@
 <section class="section section--alt" id="model">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">01</span>
       <div>
         <h2>Cut flat, assembled in 3D</h2>
         <p class="lede">Every part of the hull is a flat sheet — this is the whole boat the way the cut files see it: the outer contour of each panel, one line per edge, holes and thickness left out. Drag to rotate.</p>
       </div>
     </div>
     <figure class="wire reveal" id="wire">
+      <div class="wire__static" role="img" aria-label="The same profiles the CNC cuts — nothing redrawn, nothing scaled."></div>
       <canvas id="wireCanvas" role="img" aria-label="The same profiles the CNC cuts — nothing redrawn, nothing scaled."></canvas>
       <figcaption>The same profiles the CNC cuts — nothing redrawn, nothing scaled.</figcaption>
-      <p class="wire__msg" id="wireMsg" hidden>3D view unavailable.</p>
-      <noscript><p class="wire__msg">3D view unavailable.</p></noscript>
     </figure>
   </div>
 </section>
@@ -118,7 +113,6 @@
 <section class="section" id="what">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">02</span>
       <div>
         <h2>What you get</h2>
         <p class="lede">Everything between the download and a boat on the water.</p>
@@ -136,7 +130,6 @@
 <section class="section section--alt" id="how">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">03</span>
       <div><h2>How it works</h2></div>
     </div>
     <ol class="steps reveal">
@@ -150,7 +143,6 @@
 <section class="section" id="assembly">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">04</span>
       <div>
         <h2>Watch it go together</h2>
         <p class="lede">The manual&#x27;s numbered steps in build order — frames and bulkheads first, then the hull panels, then the deck: the same sequence you follow at the bench.</p>
@@ -167,7 +159,6 @@
   <div class="wrap split split--flip">
     <div class="split__text reveal">
       <div class="s-head">
-        <span class="s-num" aria-hidden="true">05</span>
         <div>
           <h2>Proven, not promised</h2>
           <p class="lede">The design has been built, sailed and cruised on real trips — watch the flagship film and a multi-day coastal run.</p>
@@ -188,7 +179,6 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="s-head reveal">
-      <span class="s-num" aria-hidden="true">06</span>
       <div><h2>Questions</h2></div>
     </div>
     <div class="faq reveal">
@@ -201,6 +191,7 @@
 </section>
 
 <section class="buy" id="buy">
+  <img class="buy__logo" src="assets/logo/logo-full-reverse.svg" alt="" width="706" height="1109">
   <div class="wrap buy__inner">
     <div class="buy__text reveal">
       <h2>Get the plans</h2>
@@ -219,12 +210,8 @@
   <div class="wrap footer__inner">
     <div class="footer__brand">
       <a class="footer__mark" href="">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-          <path class="mark-hull" d="M6 30 L6 37 L47 37 C53 37 57 33 60 27 Z"/>
-          <path class="mark-mast" d="M36 5 L36 29"/>
-          <path class="mark-sail" d="M20 10 L50 5 L48 23 L19 25 Z"/>
-        </svg>
-        <span>Siam&nbsp;Sail</span>
+        <img class="mark mark--light" src="assets/logo/logo-name.svg" alt="SIAM SKIFF" width="705" height="956">
+        <img class="mark mark--dark" src="assets/logo/logo-name-reverse.svg" alt="" width="705" height="956">
       </a>
       <p class="footer__tag">Siam Sail — DIY boat designs and open-source sailing tools.</p>
     </div>
@@ -262,6 +249,7 @@
 })();
 </script>
 <script src="assets/wire.js" defer></script>
+<script src="assets/feedback.js" defer></script>
 
 </body>
 </html>

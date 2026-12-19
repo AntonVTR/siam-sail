@@ -175,15 +175,29 @@ a:hover { color: var(--color-heading); }
   color: var(--color-heading); text-decoration: none;
 }
 .wordmark__text { display: flex; flex-direction: column; line-height: 1.05; }
+/* stretch "Siam Sail" edge to edge so it aligns with the acronym below */
+.wordmark__name { text-align: justify; text-align-last: justify; }
 .wordmark__acronym {
   font-family: var(--font-body); font-weight: 600;
   font-size: .6rem; letter-spacing: .17em; text-transform: uppercase;
   color: var(--color-muted); margin-top: .4rem;
 }
-.mark { width: 54px; height: 41px; flex: none; }
+.mark { width: 46px; height: auto; flex: none; }
 .mark-hull, .mark-mast, .mark-sail {
   fill: none; stroke: currentColor; stroke-width: 3;
   stroke-linejoin: round; stroke-linecap: round;
+}
+/* logo: ink on the page, reversed on the dark band and in dark mode */
+.mark--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mark--light { display: none; }
+  :root:not([data-theme="light"]) .mark--dark { display: block; }
+}
+:root[data-theme="dark"] .mark--light { display: none; }
+:root[data-theme="dark"] .mark--dark { display: block; }
+.buy__logo {
+  display: block; height: 170px; width: auto;
+  margin: 0 auto var(--sp-6);
 }
 .masthead__cta { grid-column: 3; justify-self: end; }
 
@@ -269,34 +283,38 @@ a:hover { color: var(--color-heading); }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* 3D wire model — hairline frame with nothing behind the canvas, so the
-   page's own background (paper or tint band, light or dark) shows through */
+   page's own background (paper or tint band, light or dark) shows through.
+   The static SVG picture is what loads first and what stays when the live
+   view cannot run (no JS, no canvas, geometry unreachable). */
 .wire {
   position: relative; margin: 0;
   border: 1px solid var(--color-rule); border-radius: var(--radius);
   overflow: hidden; aspect-ratio: 16 / 9; background: transparent;
 }
+.wire__static {
+  position: absolute; inset: 0;
+  background: url(wire-light.svg) center / contain no-repeat;
+}
 .wire canvas {
-  display: block; width: 100%; height: 100%;
+  display: none; width: 100%; height: 100%;
   touch-action: pan-y; cursor: grab;
 }
 .wire canvas:active { cursor: grabbing; }
-.wire canvas[hidden] { display: none; }
-.wire__msg {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  margin: 0; font-size: var(--t-sm); color: var(--color-muted);
+.wire.is-3d .wire__static { display: none; }
+.wire.is-3d canvas { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wire__static {
+    background-image: url(wire-dark.svg);
+  }
 }
-.wire__msg[hidden] { display: none; }
+:root[data-theme="dark"] .wire__static { background-image: url(wire-dark.svg); }
 
-/* ---------- section head (S1 left-margin numerals) ---------- */
+/* ---------- section head ---------- */
 
 .s-head {
-  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-4); align-items: baseline;
   margin-bottom: var(--sp-6);
-}
-.s-num {
-  font-family: var(--font-display); font-size: var(--t-sm);
-  letter-spacing: .1em; color: var(--color-accent-ink);
 }
 .s-head .lede { margin-top: var(--sp-3); }
 
@@ -384,7 +402,7 @@ a:hover { color: var(--color-heading); }
   font-size: var(--t-xl); letter-spacing: -.02em;
   color: var(--color-heading); text-decoration: none;
 }
-.footer__mark .mark { width: 46px; height: 35px; }
+.footer__mark .mark { width: 104px; height: auto; }
 .footer__tag { color: var(--color-muted); font-size: var(--t-sm); max-width: 42ch; margin-top: var(--sp-2); }
 .footer__links { display: flex; flex-wrap: wrap; gap: var(--sp-5); }
 .footer__links a { color: var(--color-ink); text-decoration: none; font-size: var(--t-sm); display: inline-block; padding-block: .35rem; }
@@ -434,8 +452,8 @@ a:hover { color: var(--color-heading); }
   .masthead__cta { display: none; }
   .wordmark__name { font-size: 1.35rem; }
   .wordmark__acronym { display: none; }
-  .mark { width: 40px; height: 30px; }
-  .footer__mark .mark { width: 38px; height: 29px; }
+  .mark { width: 34px; height: auto; }
+  .footer__mark .mark { width: 84px; height: auto; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
   .footer__links a, .link { min-height: 44px; display: inline-flex; align-items: center; }
   .footer__links { gap: var(--sp-4); }

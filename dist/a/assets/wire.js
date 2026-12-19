@@ -5,12 +5,16 @@
  * Geometry is assets/boat-wire.json — the same jittered CAD outlines the
  * CNC kit viewer serves: one closed line per flat panel, outer contour
  * only (no holes, no second skin, no thickness). No dependencies.
+ *
+ * Until the first frame is drawn (and for good, if the view cannot run:
+ * no JS, no canvas, geometry unreachable) the static SVG picture from
+ * assets/style.css — wire-light.svg / wire-dark.svg — is what the visitor
+ * sees; this script only adds .is-3d to the frame once it has drawn.
  */
 (function () {
   var canvas = document.getElementById("wireCanvas");
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
-  var msg = document.getElementById("wireMsg");
   var dataUrl = (document.currentScript && document.currentScript.src || "")
     .replace(/wire\.js(?:\?.*)?$/, "boat-wire.json") || "assets/boat-wire.json";
 
@@ -160,11 +164,6 @@
     ctx.globalAlpha = 1;
   }
 
-  function fail() {
-    canvas.hidden = true;
-    if (msg) msg.hidden = false;
-  }
-
   canvas.addEventListener("pointerdown", function (e) {
     dragging = true; px = e.clientX; py = e.clientY;
     if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
@@ -191,7 +190,8 @@
       parts = (d && d.parts) || [];
       if (!parts.length) throw new Error("no panels");
       measure();
-      resize();
+      resize();                    // first frame drawn — swap the picture out
+      document.getElementById("wire").classList.add("is-3d");
     })
-    .catch(fail);
+    .catch(function () { /* keep the static wire picture */ });
 })();
