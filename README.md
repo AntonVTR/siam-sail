@@ -61,17 +61,20 @@ sitemap pick it up automatically.
 - Both are served from the same site at the same path in every language:
   `/a/` and `/b/`, `/a/ru/` and `/b/ru/`, … — open the two URLs side by side
   to compare the designs.
-- Variant A is a static snapshot in `ab/design-a/` (rebuilt from the `design-a`
-  tag); variant B is the freshly built site copied aside. Both are marked
-  `noindex`, so the test never competes with the live pages in search results;
-  `/` and `/<lang>/` stay canonical and indexed.
+- Variant A is the previous design: `ab/design-a/template.html` (taken from the
+  `design-a` tag) rendered with the same `content/*.json` as the live page, so
+  both variants always carry the same copy and only the skin differs. Variant B
+  is the freshly built site copied aside. Both are marked `noindex`, so the
+  test never competes with the live pages in search results; `/` and
+  `/<lang>/` stay canonical and indexed.
 - Git tags **`design-a`** (commit `265df11`) and **`design-b`** (`881d4ac`) pin
   each design: `git show design-a:assets/style.css` to inspect either, or
   `git checkout design-a` to run it locally.
 - To run the test, split traffic between `/a/` and `/b/` (ad set, link, or
   redirect) and compare clicks on the Boosty CTA.
-- `build.py` copies `ab/design-a/` into `dist/a/` and the built site into
-  `dist/b/` on every build.
+- `build.py` renders `ab/design-a/template.html` into `dist/a/` (old design's
+  assets plus the wire-model/animation assets it now needs) and copies the
+  built site into `dist/b/` on every build.
 
 ## Design
 
