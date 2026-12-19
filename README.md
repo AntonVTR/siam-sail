@@ -111,10 +111,15 @@ theme.
   on every rotation so the hull never clips.
 - `assets/boat-wire.json` — one closed outer contour per flat panel (4
   panels, ~660 points, 14 KB): no holes, no second skin, no thickness lines.
-- `python3 make_wire.py` regenerates the JSON from the CAD body cache through
-  `../scripts/kit_service_web.py` (read-only), with the same invisible
-  distortion the CNC kit viewer serves, and asserts that no internal
-  identifier reaches the shipped file.
+- `assets/wire-light.svg` / `assets/wire-dark.svg` — the **static fallback
+  picture**, transparent, one per theme, same camera and framing. CSS shows
+  it first and `wire.js` swaps in the canvas only after its first frame, so
+  no JavaScript, no canvas or unreachable geometry still leaves the hull on
+  the page — never an empty frame.
+- `python3 make_wire.py` regenerates all three files from the CAD body cache
+  through `../scripts/kit_service_web.py` (read-only), with the same
+  invisible distortion the CNC kit viewer serves, and asserts that no
+  internal identifier reaches the shipped files.
 
 ## Light / dark theme
 
@@ -161,9 +166,9 @@ no analytics unless you add them.
 
 ```
 build.py        generator (SITE_URL and outbound URLs live here)
-make_wire.py    regenerates assets/boat-wire.json from the CAD body cache
+make_wire.py    regenerates boat-wire.json + the wire SVG fallbacks from the CAD cache
 template.html   one page template, all sections
 content/        translation dictionaries, one JSON per language
-assets/         style.css, wire.js + boat-wire.json, favicon.svg, og.html + og.png
+assets/         style.css, wire.js + boat-wire.json + wire-*.svg, favicon.svg, og.*
 dist/           generated site (committed, ready to publish)
 ```

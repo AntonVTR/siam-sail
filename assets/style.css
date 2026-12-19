@@ -175,8 +175,6 @@ a:hover { color: var(--color-heading); }
   color: var(--color-heading); text-decoration: none;
 }
 .wordmark__text { display: flex; flex-direction: column; line-height: 1.05; }
-/* stretch "Siam Sail" edge to edge so it aligns with the acronym below */
-.wordmark__name { text-align: justify; text-align-last: justify; }
 .wordmark__acronym {
   font-family: var(--font-body); font-weight: 600;
   font-size: .6rem; letter-spacing: .17em; text-transform: uppercase;
@@ -289,12 +287,16 @@ a:hover { color: var(--color-heading); }
 }
 .wire__msg[hidden] { display: none; }
 
-/* ---------- section head ---------- */
+/* ---------- section head (S1 left-margin numerals) ---------- */
 
 .s-head {
-  display: grid; grid-template-columns: minmax(0, 1fr);
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: var(--sp-4); align-items: baseline;
   margin-bottom: var(--sp-6);
+}
+.s-num {
+  font-family: var(--font-display); font-size: var(--t-sm);
+  letter-spacing: .1em; color: var(--color-accent-ink);
 }
 .s-head .lede { margin-top: var(--sp-3); }
 
