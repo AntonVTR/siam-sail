@@ -118,14 +118,14 @@ a { color: var(--sea); }
 .theme-toggle:hover { background: var(--line); }
 .theme-toggle:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-/* sun in light, moon in dark — same pattern as the wire__static swap */
-.theme-toggle .i-moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .i-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .i-moon { display: inline; }
+/* action icon: moon in light mode (switch to dark), sun in dark (switch to light) */
+.theme-toggle .i-sun { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
 }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: inline; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
 .btn {
   display: inline-block;
