@@ -172,6 +172,9 @@ def main():
                      "feedback.js"):
             if (BASE / "assets" / name).exists():
                 shutil.copy2(BASE / "assets" / name, OUT / "a" / "assets" / name)
+        if (BASE / "assets" / "logo").is_dir():
+            shutil.copytree(BASE / "assets" / "logo", OUT / "a" / "assets" / "logo",
+                            dirs_exist_ok=True)
         a_tpl = Template((ab / "template.html").read_text(encoding="utf-8"))
         for lang, data in content.items():
             target = OUT / "a" if lang == X_DEFAULT else OUT / "a" / lang

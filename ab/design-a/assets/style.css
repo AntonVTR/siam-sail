@@ -91,6 +91,14 @@ a { color: var(--sea); }
   font-size: 1.05rem; letter-spacing: -0.01em;
 }
 .brand-mark { width: 42px; height: 32px; color: var(--heading); }
+/* ink logo in light, reversed in dark — same swap as design B */
+.brand-mark--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark--light { display: none; }
+  :root:not([data-theme="light"]) .brand-mark--dark { display: block; }
+}
+:root[data-theme="dark"] .brand-mark--light { display: none; }
+:root[data-theme="dark"] .brand-mark--dark { display: block; }
 
 .lang { display: flex; gap: .1rem; margin-left: auto; flex-wrap: wrap; }
 .lang a {

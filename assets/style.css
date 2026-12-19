@@ -161,6 +161,14 @@ a:hover { color: var(--color-heading); }
 }
 .theme-toggle:hover { background: var(--color-paper-2); border-color: var(--color-heading); }
 .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+/* sun in light, moon in dark — same swap as the logos */
+.theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: inline; }
+}
+:root[data-theme="dark"] .theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: inline; }
 
 .masthead__main {
   display: grid; grid-template-columns: 1fr auto 1fr;
