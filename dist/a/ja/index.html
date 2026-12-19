@@ -36,6 +36,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">本文へスキップ</a>
+
 <header class="nav">
   <a class="brand" href="../">
     <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
@@ -60,7 +62,7 @@
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">Boosty で設計図を買う</a>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="hero-copy">
@@ -80,6 +82,17 @@
       <figcaption class="cap">SIAM Skiff — 建てて、下して、走った</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <h2>平面部材を、3Dで組み立てる</h2>
+  <p class="lead">船体のすべての部材は平らな板材です。これは切断ファイルが見るそのままのボート — 各パネルの外形線だけ、エッジごとに1本の線、穴と厚みは省略しています。ドラッグで回転します。</p>
+  <figure class="wire" id="wire">
+    <canvas id="wireCanvas" role="img" aria-label="CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。"></canvas>
+    <figcaption>CNCが切るのと同じプロファイル — 再描画も拡縮もしていません。</figcaption>
+    <p class="wire__msg" id="wireMsg" hidden>3Dビューを表示できません。</p>
+    <noscript><p class="wire__msg">3Dビューを表示できません。</p></noscript>
+  </figure>
 </section>
 
 <section class="section" id="what">
@@ -116,6 +129,15 @@
     <li><span class="num">2</span><h3>ダウンロード</h3><p>支払い後すぐに設計図セットが手に入ります。</p></li>
     <li><span class="num">3</span><h3>切って組み立てる</h3><p>ファイルを CNC に送り、板材を切り、マニュアルに従うだけ。</p></li>
   </ol>
+</section>
+
+<section class="section" id="assembly">
+  <h2>組み立ての様子</h2>
+  <p class="lead">マニュアルの番号付きステップを組み立て順に。先にフレームとバルクヘッド、次に船体パネル、最後にデッキ。作業台で進めるのと同じ流れです。</p>
+  <figure class="frame frame--anim">
+    <img src="../assets/assembly-animation.gif" alt="マニュアルの組み立てシーケンス:フレームとバルクヘッド、船体パネル、デッキを順番に。" width="1000" height="660" loading="lazy">
+    <figcaption>マニュアルの組み立てシーケンス:フレームとバルクヘッド、船体パネル、デッキを順番に。</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="proof">
@@ -163,6 +185,7 @@
   </nav>
 </footer>
 
+<script src="../assets/wire.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

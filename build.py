@@ -116,6 +116,27 @@ def sitemap(content):
     )
 
 
+def render_page(template, lang, data, content):
+    """Render one language page: content strings escaped, fragments verbatim."""
+    prefix = "" if lang == X_DEFAULT else "../"
+    canonical = f"{SITE_URL}/" if lang == X_DEFAULT else f"{SITE_URL}/{lang}/"
+    page = {k: html.escape(str(v), quote=True) for k, v in data.items()}
+    page.update(
+        root=prefix,
+        canonical=html.escape(canonical, quote=True),
+        og_image=html.escape(f"{SITE_URL}/assets/og.png", quote=True),
+        boosty=html.escape(BOOSTY, quote=True),
+        youtube=html.escape(YOUTUBE, quote=True),
+        video=html.escape(VIDEO, quote=True),
+        video_embed=html.escape(VIDEO_EMBED, quote=True),
+        playlist_url=html.escape(PLAYLIST, quote=True),
+        head_extra=head_extra(lang, content),
+        lang_links=lang_links(lang, content),
+        jsonld=jsonld(lang, content),
+    )
+    return template.substitute(**page)
+
+
 def main():
     content = load_content()
     template = Template((BASE / "template.html").read_text(encoding="utf-8"))
@@ -126,28 +147,10 @@ def main():
     shutil.copytree(BASE / "assets", OUT / "assets")
 
     for lang, data in content.items():
-        prefix = "" if lang == X_DEFAULT else "../"
-        canonical = f"{SITE_URL}/" if lang == X_DEFAULT else f"{SITE_URL}/{lang}/"
-        # content strings and URLs get attribute-escaped; the three HTML/JSON
-        # fragments below are emitted verbatim
-        page = {k: html.escape(str(v), quote=True) for k, v in data.items()}
-        page.update(
-            root=prefix,
-            canonical=html.escape(canonical, quote=True),
-            og_image=html.escape(f"{SITE_URL}/assets/og.png", quote=True),
-            boosty=html.escape(BOOSTY, quote=True),
-            youtube=html.escape(YOUTUBE, quote=True),
-            video=html.escape(VIDEO, quote=True),
-            video_embed=html.escape(VIDEO_EMBED, quote=True),
-            playlist_url=html.escape(PLAYLIST, quote=True),
-            head_extra=head_extra(lang, content),
-            lang_links=lang_links(lang, content),
-            jsonld=jsonld(lang, content),
-        )
-        out_html = template.substitute(**page)
         target = OUT if lang == X_DEFAULT else OUT / lang
         target.mkdir(exist_ok=True)
-        (target / "index.html").write_text(out_html, encoding="utf-8")
+        (target / "index.html").write_text(
+            render_page(template, lang, data, content), encoding="utf-8")
 
     (OUT / "sitemap.xml").write_text(sitemap(content), encoding="utf-8")
     (OUT / "robots.txt").write_text(
@@ -155,12 +158,24 @@ def main():
         encoding="utf-8",
     )
 
-    # A/B variants of the whole site: /a/ = the previous design (static
-    # snapshot of the `design-a` tag), /b/ = this build. Both are noindex
-    # copies for the visual test; / and /<lang>/ stay canonical and indexed.
+    # A/B variants of the whole site. /a/ = the previous design
+    # (ab/design-a/template.html) rendered with the CURRENT content, so both
+    # variants show the same copy; /b/ = this build. Both are noindex copies
+    # for the visual test; / and /<lang>/ stay canonical and indexed.
     ab = BASE / "ab" / "design-a"
-    if ab.exists():
-        shutil.copytree(ab, OUT / "a", dirs_exist_ok=True)
+    if (ab / "template.html").exists():
+        shutil.copytree(ab, OUT / "a", dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("template.html"))
+        # sections the previous design never had need their assets too
+        for name in ("wire.js", "boat-wire.json", "assembly-animation.gif"):
+            if (BASE / "assets" / name).exists():
+                shutil.copy2(BASE / "assets" / name, OUT / "a" / "assets" / name)
+        a_tpl = Template((ab / "template.html").read_text(encoding="utf-8"))
+        for lang, data in content.items():
+            target = OUT / "a" if lang == X_DEFAULT else OUT / "a" / lang
+            target.mkdir(parents=True, exist_ok=True)
+            (target / "index.html").write_text(
+                render_page(a_tpl, lang, data, content), encoding="utf-8")
     shutil.copytree(
         OUT,
         OUT / "b",

@@ -36,6 +36,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <a class="brand" href="">
     <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
@@ -60,7 +62,7 @@
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">Get the plans on Boosty</a>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="hero-copy">
@@ -80,6 +82,17 @@
       <figcaption class="cap">SIAM Skiff — built, launched, sailed</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <h2>Cut flat, assembled in 3D</h2>
+  <p class="lead">Every part of the hull is a flat sheet — this is the whole boat the way the cut files see it: the outer contour of each panel, one line per edge, holes and thickness left out. Drag to rotate.</p>
+  <figure class="wire" id="wire">
+    <canvas id="wireCanvas" role="img" aria-label="The same profiles the CNC cuts — nothing redrawn, nothing scaled."></canvas>
+    <figcaption>The same profiles the CNC cuts — nothing redrawn, nothing scaled.</figcaption>
+    <p class="wire__msg" id="wireMsg" hidden>3D view unavailable.</p>
+    <noscript><p class="wire__msg">3D view unavailable.</p></noscript>
+  </figure>
 </section>
 
 <section class="section" id="what">
@@ -116,6 +129,15 @@
     <li><span class="num">2</span><h3>Download</h3><p>The plan package is yours right after the purchase.</p></li>
     <li><span class="num">3</span><h3>Cut and assemble</h3><p>Send the files to your CNC, cut the sheets, follow the manual.</p></li>
   </ol>
+</section>
+
+<section class="section" id="assembly">
+  <h2>Watch it go together</h2>
+  <p class="lead">The manual&#x27;s numbered steps in build order — frames and bulkheads first, then the hull panels, then the deck: the same sequence you follow at the bench.</p>
+  <figure class="frame frame--anim">
+    <img src="assets/assembly-animation.gif" alt="Assembly sequence from the manual: frames and bulkheads, hull panels, deck — step by step." width="1000" height="660" loading="lazy">
+    <figcaption>Assembly sequence from the manual: frames and bulkheads, hull panels, deck — step by step.</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="proof">
@@ -163,6 +185,7 @@
   </nav>
 </footer>
 
+<script src="assets/wire.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

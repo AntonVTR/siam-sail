@@ -36,6 +36,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Aller au contenu</a>
+
 <header class="nav">
   <a class="brand" href="../">
     <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
@@ -60,7 +62,7 @@
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">Acheter les plans sur Boosty</a>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="hero-copy">
@@ -80,6 +82,17 @@
       <figcaption class="cap">SIAM Skiff — construit, mis à l&#x27;eau, navigué</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <h2>Découpe à plat, assemblage en 3D</h2>
+  <p class="lead">Chaque pièce de la coque est une plaque plane : voici le bateau entier tel que le voient les fichiers de découpe — le contour extérieur de chaque panneau, un trait par arête, sans trous ni épaisseur. Faites glisser pour tourner.</p>
+  <figure class="wire" id="wire">
+    <canvas id="wireCanvas" role="img" aria-label="Les mêmes profils que découpe la commande numérique : rien de redessiné ni mis à l&#x27;échelle."></canvas>
+    <figcaption>Les mêmes profils que découpe la commande numérique : rien de redessiné ni mis à l&#x27;échelle.</figcaption>
+    <p class="wire__msg" id="wireMsg" hidden>Vue 3D indisponible.</p>
+    <noscript><p class="wire__msg">Vue 3D indisponible.</p></noscript>
+  </figure>
 </section>
 
 <section class="section" id="what">
@@ -116,6 +129,15 @@
     <li><span class="num">2</span><h3>Téléchargement</h3><p>Le pack de plans vous appartient dès le paiement effectué.</p></li>
     <li><span class="num">3</span><h3>Découpe et assemblage</h3><p>Envoyez les fichiers à votre CNC, découpez les panneaux, suivez le manuel.</p></li>
   </ol>
+</section>
+
+<section class="section" id="assembly">
+  <h2>Voyez-le s&#x27;assembler</h2>
+  <p class="lead">Les étapes numérotées du manuel dans l&#x27;ordre de construction : d&#x27;abord les couples et membrures, puis les panneaux de coque, puis le pont — la même séquence qu&#x27;à l&#x27;établi.</p>
+  <figure class="frame frame--anim">
+    <img src="../assets/assembly-animation.gif" alt="Séquence d&#x27;assemblage du manuel : couples et membrures, panneaux de coque, pont — étape par étape." width="1000" height="660" loading="lazy">
+    <figcaption>Séquence d&#x27;assemblage du manuel : couples et membrures, panneaux de coque, pont — étape par étape.</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="proof">
@@ -163,6 +185,7 @@
   </nav>
 </footer>
 
+<script src="../assets/wire.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

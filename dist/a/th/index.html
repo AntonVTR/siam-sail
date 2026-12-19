@@ -36,6 +36,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+
 <header class="nav">
   <a class="brand" href="../">
     <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
@@ -60,7 +62,7 @@
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">ซื้อแบบแปลนบน Boosty</a>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="hero-copy">
@@ -80,6 +82,17 @@
       <figcaption class="cap">SIAM Skiff — สร้างแล้ว ปล่อยลงน้ำ แล่นจริง</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <h2>แผ่นแบน ประกอบเป็น 3D</h2>
+  <p class="lead">ทุกชิ้นของตัวเรือเป็นแผ่นแบน นี่คือเรือทั้งลำในมุมของไฟล์ตัด — เส้นขอบนอกของแต่ละแผ่น เส้นเดียวต่อขอบ ไม่มีรูและไม่มีความหนา ลากเพื่อหมุน</p>
+  <figure class="wire" id="wire">
+    <canvas id="wireCanvas" role="img" aria-label="โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล"></canvas>
+    <figcaption>โปรไฟล์เดียวกับที่ CNC ตัด ไม่มีการวาดใหม่หรือปรับสเกล</figcaption>
+    <p class="wire__msg" id="wireMsg" hidden>ดูแบบ 3D ไม่ได้</p>
+    <noscript><p class="wire__msg">ดูแบบ 3D ไม่ได้</p></noscript>
+  </figure>
 </section>
 
 <section class="section" id="what">
@@ -116,6 +129,15 @@
     <li><span class="num">2</span><h3>ดาวน์โหลด</h3><p>ชุดแบบแปลนเป็นของคุณทันทีหลังชำระเงิน</p></li>
     <li><span class="num">3</span><h3>ตัดและประกอบ</h3><p>ส่งไฟล์เข้า CNC ตัดแผ่น แล้วทำตามคู่มือ</p></li>
   </ol>
+</section>
+
+<section class="section" id="assembly">
+  <h2>ดูการประกอบ</h2>
+  <p class="lead">ลำดับขั้นตอนตัวเลขจากคู่มือ เริ่มจากโครงและกั้นห้องก่อน ตามด้วยแผ่นตัวถัง แล้วดาดฟ้า — เหมือนลำดับที่คุณทำบนโต๊ะทำงาน</p>
+  <figure class="frame frame--anim">
+    <img src="../assets/assembly-animation.gif" alt="ลำดับการประกอบจากคู่มือ: โครงและกั้นห้อง แผ่นตัวถัง ดาดฟ้า ทีละขั้น" width="1000" height="660" loading="lazy">
+    <figcaption>ลำดับการประกอบจากคู่มือ: โครงและกั้นห้อง แผ่นตัวถัง ดาดฟ้า ทีละขั้น</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="proof">
@@ -163,6 +185,7 @@
   </nav>
 </footer>
 
+<script src="../assets/wire.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

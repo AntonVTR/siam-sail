@@ -36,6 +36,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Перейти к содержанию</a>
+
 <header class="nav">
   <a class="brand" href="../">
     <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
@@ -60,7 +62,7 @@
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">Купить чертежи на Boosty</a>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="hero-copy">
@@ -80,6 +82,17 @@
       <figcaption class="cap">SIAM Skiff — построена, спущена, пройдена</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <h2>Плоские детали, собранные в 3D</h2>
+  <p class="lead">Каждая деталь корпуса — плоский лист: вот вся лодка так, как её видят файлы раскроя — внешний контур каждой панели, одна линия на ребро, без отверстий и толщины. Потяните мышью, чтобы повернуть.</p>
+  <figure class="wire" id="wire">
+    <canvas id="wireCanvas" role="img" aria-label="Те же профили, что режет ЧПУ, — ничего не перерисовано и не масштабировано."></canvas>
+    <figcaption>Те же профили, что режет ЧПУ, — ничего не перерисовано и не масштабировано.</figcaption>
+    <p class="wire__msg" id="wireMsg" hidden>3D-вид недоступен.</p>
+    <noscript><p class="wire__msg">3D-вид недоступен.</p></noscript>
+  </figure>
 </section>
 
 <section class="section" id="what">
@@ -116,6 +129,15 @@
     <li><span class="num">2</span><h3>Загрузка</h3><p>Комплект чертежей ваш сразу после оплаты.</p></li>
     <li><span class="num">3</span><h3>Раскрой и сборка</h3><p>Отправьте файлы на ЧПУ, раскройте листы, следуйте руководству.</p></li>
   </ol>
+</section>
+
+<section class="section" id="assembly">
+  <h2>Как это собирается</h2>
+  <p class="lead">Пронумерованные шаги руководства в порядке сборки — сначала шпангоуты и переборки, затем панели корпуса, затем палуба: тот же порядок, что и за верстаком.</p>
+  <figure class="frame frame--anim">
+    <img src="../assets/assembly-animation.gif" alt="Последовательность сборки из руководства: шпангоуты и переборки, панели корпуса, палуба — шаг за шагом." width="1000" height="660" loading="lazy">
+    <figcaption>Последовательность сборки из руководства: шпангоуты и переборки, панели корпуса, палуба — шаг за шагом.</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="proof">
@@ -163,6 +185,7 @@
   </nav>
 </footer>
 
+<script src="../assets/wire.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;

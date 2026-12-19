@@ -36,6 +36,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Saltar al contenido</a>
+
 <header class="nav">
   <a class="brand" href="../">
     <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
@@ -60,7 +62,7 @@
   <a class="btn btn-small" href="https://boosty.to/siam_sail" rel="noopener" target="_blank">Comprar los planos en Boosty</a>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="hero-copy">
@@ -80,6 +82,17 @@
       <figcaption class="cap">SIAM Skiff — construido, botado, navegando</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <h2>Cortado plano, montado en 3D</h2>
+  <p class="lead">Cada parte del casco es una lámina plana: así se ve el barco completo tal como lo ven los archivos de corte — el contorno exterior de cada panel, una línea por borde, sin agujeros ni espesor. Arrastra para girar.</p>
+  <figure class="wire" id="wire">
+    <canvas id="wireCanvas" role="img" aria-label="Los mismos perfiles que corta la CNC: nada redibujado ni escalado."></canvas>
+    <figcaption>Los mismos perfiles que corta la CNC: nada redibujado ni escalado.</figcaption>
+    <p class="wire__msg" id="wireMsg" hidden>Vista 3D no disponible.</p>
+    <noscript><p class="wire__msg">Vista 3D no disponible.</p></noscript>
+  </figure>
 </section>
 
 <section class="section" id="what">
@@ -116,6 +129,15 @@
     <li><span class="num">2</span><h3>Descarga</h3><p>El paquete de planos es tuyo justo después de pagar.</p></li>
     <li><span class="num">3</span><h3>Corta y monta</h3><p>Envía los archivos a tu CNC, corta las láminas y sigue el manual.</p></li>
   </ol>
+</section>
+
+<section class="section" id="assembly">
+  <h2>Míralo montarse</h2>
+  <p class="lead">Los pasos numerados del manual en el orden de construcción: primero cuadernas y barrotas, después los paneles del casco, después la cubierta — la misma secuencia que sigues en el taller.</p>
+  <figure class="frame frame--anim">
+    <img src="../assets/assembly-animation.gif" alt="Secuencia de montaje del manual: cuadernas y barrotas, paneles del casco, cubierta — paso a paso." width="1000" height="660" loading="lazy">
+    <figcaption>Secuencia de montaje del manual: cuadernas y barrotas, paneles del casco, cubierta — paso a paso.</figcaption>
+  </figure>
 </section>
 
 <section class="section" id="proof">
@@ -163,6 +185,7 @@
   </nav>
 </footer>
 
+<script src="../assets/wire.js" defer></script>
 <script>
 document.getElementById("themeToggle").addEventListener("click", function () {
   var el = document.documentElement;
