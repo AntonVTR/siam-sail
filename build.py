@@ -168,8 +168,7 @@ def main():
                         ignore=shutil.ignore_patterns("template.html"))
         # sections the previous design never had need their assets too
         for name in ("wire.js", "boat-wire.json", "wire-light.svg",
-                     "wire-dark.svg", "assembly-animation.gif",
-                     "feedback.js"):
+                     "wire-dark.svg", "assembly-animation.gif"):
             if (BASE / "assets" / name).exists():
                 shutil.copy2(BASE / "assets" / name, OUT / "a" / "assets" / name)
         if (BASE / "assets" / "logo").is_dir():
