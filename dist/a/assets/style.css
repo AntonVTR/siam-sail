@@ -91,6 +91,14 @@ a { color: var(--sea); }
   font-size: 1.05rem; letter-spacing: -0.01em;
 }
 .brand-mark { width: 42px; height: 32px; color: var(--heading); }
+/* ink logo in light, reversed in dark — same swap as design B */
+.brand-mark--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark--light { display: none; }
+  :root:not([data-theme="light"]) .brand-mark--dark { display: block; }
+}
+:root[data-theme="dark"] .brand-mark--light { display: none; }
+:root[data-theme="dark"] .brand-mark--dark { display: block; }
 
 .lang { display: flex; gap: .1rem; margin-left: auto; flex-wrap: wrap; }
 .lang a {
@@ -110,14 +118,14 @@ a { color: var(--sea); }
 .theme-toggle:hover { background: var(--line); }
 .theme-toggle:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-/* sun in light, moon in dark — same pattern as the wire__static swap */
-.theme-toggle .i-moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .i-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .i-moon { display: inline; }
+/* action icon: moon in light mode (switch to dark), sun in dark (switch to light) */
+.theme-toggle .i-sun { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
 }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: inline; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
 .btn {
   display: inline-block;
