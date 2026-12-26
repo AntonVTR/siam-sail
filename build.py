@@ -92,7 +92,7 @@ def jsonld(lang, content):
                     "name": en[f"q{i}"],
                     "acceptedAnswer": {"@type": "Answer", "text": en[f"a{i}"]},
                 }
-                for i in (1, 2, 3, 4)
+                for i in range(1, 14)
             ],
         },
     ]
