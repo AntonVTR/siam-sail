@@ -47,8 +47,9 @@ sitemap pick it up automatically.
 - JSON-LD: `WebSite`, `Product` (offers URL → Boosty), `FAQPage` matching the
   visible FAQ
 - semantic sections, one `h1`, descriptive link text, lazy-loaded video
-- the only scripts are the theme toggle, a scroll reveal and the 3D wire
-  model (no dependencies, no cookies)
+- the only scripts are the theme toggle, a scroll reveal, the 3D wire
+  model and Umami (cookie-free page analytics) — no other dependencies,
+  no cookies
 - `sitemap.xml`, `robots.txt`
 
 ## A/B — current vs previous design
