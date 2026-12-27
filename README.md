@@ -51,30 +51,20 @@ sitemap pick it up automatically.
   model and Google Analytics (`G-XV88KS00SP`) — no other dependencies
 - `sitemap.xml`, `robots.txt`
 
-## A/B — current vs previous design
+## A/B — retired: only the current design is published
 
-| variant | design | where |
-|---|---|---|
-| **B — current** | editorial Split Studio: masthead, spec sheet, Literata | `/b/` (copy of `/`) |
-| **A — previous** | photo hero, feature cards, system sans | `/a/` |
+The visual A/B test is over — the current design (B, editorial Split Studio)
+is the site. The previous design (A) is **hidden**: `/a/` and `/a/<lang>/` are
+no longer built and now 404.
 
-- Both are served from the same site at the same path in every language:
-  `/a/` and `/b/`, `/a/ru/` and `/b/ru/`, … — open the two URLs side by side
-  to compare the designs.
-- Variant A is the previous design: `ab/design-a/template.html` (taken from the
-  `design-a` tag) rendered with the same `content/*.json` as the live page, so
-  both variants always carry the same copy and only the skin differs. Variant B
-  is the freshly built site copied aside. Both are marked `noindex`, so the
-  test never competes with the live pages in search results; `/` and
-  `/<lang>/` stay canonical and indexed.
-- Git tags **`design-a`** (commit `265df11`) and **`design-b`** (`881d4ac`) pin
-  each design: `git show design-a:assets/style.css` to inspect either, or
-  `git checkout design-a` to run it locally.
-- To run the test, split traffic between `/a/` and `/b/` (ad set, link, or
-  redirect) and compare clicks on the Boosty CTA.
-- `build.py` renders `ab/design-a/template.html` into `dist/a/` (old design's
-  assets plus the wire-model/animation assets it now needs) and copies the
-  built site into `dist/b/` on every build.
+- **B** lives at `/` (canonical, indexed) with a noindex copy at `/b/`.
+- **A** survives as source only: `ab/design-a/template.html`, pinned by git
+  tag **`design-a`** (commit `265df11`); tag **`design-b`** (`881d4ac`) pins B.
+  `git checkout design-a` to run it locally, or `git show design-a:assets/style.css`
+  to inspect it.
+- To bring `/a/` back, restore the design-a block in `build.py` (removed when
+  the test was retired) — it rendered `ab/design-a/template.html` with the
+  same `content/*.json` so both variants always carried the same copy.
 
 ## Design
 

@@ -158,28 +158,9 @@ def main():
         encoding="utf-8",
     )
 
-    # A/B variants of the whole site. /a/ = the previous design
-    # (ab/design-a/template.html) rendered with the CURRENT content, so both
-    # variants show the same copy; /b/ = this build. Both are noindex copies
-    # for the visual test; / and /<lang>/ stay canonical and indexed.
-    ab = BASE / "ab" / "design-a"
-    if (ab / "template.html").exists():
-        shutil.copytree(ab, OUT / "a", dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("template.html"))
-        # sections the previous design never had need their assets too
-        for name in ("wire.js", "boat-wire.json", "wire-light.svg",
-                     "wire-dark.svg", "assembly-animation.gif"):
-            if (BASE / "assets" / name).exists():
-                shutil.copy2(BASE / "assets" / name, OUT / "a" / "assets" / name)
-        if (BASE / "assets" / "logo").is_dir():
-            shutil.copytree(BASE / "assets" / "logo", OUT / "a" / "assets" / "logo",
-                            dirs_exist_ok=True)
-        a_tpl = Template((ab / "template.html").read_text(encoding="utf-8"))
-        for lang, data in content.items():
-            target = OUT / "a" if lang == X_DEFAULT else OUT / "a" / lang
-            target.mkdir(parents=True, exist_ok=True)
-            (target / "index.html").write_text(
-                render_page(a_tpl, lang, data, content), encoding="utf-8")
+    # /b/ = a noindex copy of this build for the visual A/B test. The
+    # previous design (/a/) is retired: its build block is gone, the source
+    # stays in ab/design-a/ pinned by the design-a git tag.
     shutil.copytree(
         OUT,
         OUT / "b",
@@ -195,7 +176,7 @@ def main():
                              1),
                 encoding="utf-8",
             )
-    print(f"built {len(content)} languages -> {OUT} (+ A/B /a/ and /b/)")
+    print(f"built {len(content)} languages -> {OUT} (+ /b/ copy)")
 
 
 if __name__ == "__main__":
