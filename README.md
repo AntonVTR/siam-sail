@@ -49,7 +49,8 @@ sitemap pick it up automatically.
 - semantic sections, one `h1`, descriptive link text, lazy-loaded video
 - the only scripts are the theme toggle, a scroll reveal, the 3D wire
   model and Google Analytics (`G-XV88KS00SP`) — no other dependencies
-- `sitemap.xml`, `robots.txt`
+- `sitemap.xml`, `robots.txt`, `llms.txt` (a plain-language index for AI
+  readers: key facts plus links to the plan, FAQ and film)
 
 ## A/B — retired: only the current design is published
 

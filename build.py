@@ -16,6 +16,8 @@ from string import Template
 SITE_URL = os.environ.get("SITE_URL", "https://antonvtr.github.io/siam-sail").rstrip("/")
 
 BOOSTY = "https://boosty.to/siam_sail"
+# the plan package itself — buy buttons and the Offer schema point here
+PLAN_URL = "https://boosty.to/siam_sail/posts/010b4f04-285c-4fe5-8430-5e6d281a154d"
 YOUTUBE = "https://www.youtube.com/@AntonVTR"
 VIDEO = "https://www.youtube.com/watch?v=CDJL7FmJNDE"
 VIDEO_EMBED = "https://www.youtube-nocookie.com/embed/CDJL7FmJNDE"
@@ -24,6 +26,28 @@ PLAYLIST = "https://www.youtube.com/playlist?list=PLKAQDOfJk0VubXp2ZEDzwft_SSBFX
 BASE = Path(__file__).parent
 OUT = BASE / "dist"
 X_DEFAULT = "en"
+
+# served at /llms.txt — a plain-language index for AI readers (llmstxt.org)
+LLMS_TXT = f"""# SIAM Skiff — DIY boat plans with full-size cut files
+
+> The SIAM Skiff is a self-build sailing skiff: 4400 mm long, 1354 mm beam,
+> under 80 kg ready to sail, cut from flat sheets. The plan package is a
+> one-time USD 75 purchase of full-size DXF cut files for every part.
+
+## Key facts
+
+- Cut files: one DXF per part at 1:1 scale, millimetres; inch files and custom nests on request; joints fit 4-30 mm stock
+- Material: 25 mm XPS foam panels with a glass + epoxy laminate; build time 1-2 weeks
+- Capacity: 1-3 people, 160 kg payload adds about 80 mm of draft
+- Payment and delivery run on Boosty; support: siamskiff.support@gmail.com
+
+## Pages
+
+- [Buy the plan package (USD 75)]({PLAN_URL})
+- [Frequently asked questions]({SITE_URL}/#faq)
+- [Watch the film](https://www.youtube.com/watch?v=CDJL7FmJNDE)
+- [Assembly and sailing playlist](https://www.youtube.com/playlist?list=PLKAQDOfJk0VubXp2ZEDzwft_SSBFXmk9C)
+"""
 
 
 def load_content():
@@ -81,7 +105,9 @@ def jsonld(lang, content):
             "url": f"{SITE_URL}/",
             "image": f"{SITE_URL}/assets/og.png",
             "brand": {"@type": "Brand", "name": "Siam Sail"},
-            "offers": {"@type": "Offer", "url": BOOSTY},
+            "offers": {"@type": "Offer", "url": PLAN_URL, "price": "75",
+                       "priceCurrency": "USD",
+                       "availability": "https://schema.org/InStock"},
         },
         {
             "@type": "FAQPage",
@@ -126,6 +152,7 @@ def render_page(template, lang, data, content):
         canonical=html.escape(canonical, quote=True),
         og_image=html.escape(f"{SITE_URL}/assets/og.png", quote=True),
         boosty=html.escape(BOOSTY, quote=True),
+        plan_url=html.escape(PLAN_URL, quote=True),
         youtube=html.escape(YOUTUBE, quote=True),
         video=html.escape(VIDEO, quote=True),
         video_embed=html.escape(VIDEO_EMBED, quote=True),
@@ -157,6 +184,7 @@ def main():
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
         encoding="utf-8",
     )
+    (OUT / "llms.txt").write_text(LLMS_TXT, encoding="utf-8")
 
     # /b/ = a noindex copy of this build for the visual A/B test. The
     # previous design (/a/) is retired: its build block is gone, the source
