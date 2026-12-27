@@ -48,8 +48,7 @@ sitemap pick it up automatically.
   visible FAQ
 - semantic sections, one `h1`, descriptive link text, lazy-loaded video
 - the only scripts are the theme toggle, a scroll reveal, the 3D wire
-  model and Umami (cookie-free page analytics) — no other dependencies,
-  no cookies
+  model and Google Analytics (`G-XV88KS00SP`) — no other dependencies
 - `sitemap.xml`, `robots.txt`
 
 ## A/B — current vs previous design
@@ -160,8 +159,8 @@ The page then lives at that URL with the language switcher in the header
 (`EN ES FR JA RU TH ZH`), one directory per language.
 
 Any other static host works too: publish the **contents of `dist/`**
-(GitHub Pages, Netlify, Cloudflare Pages) — no server-side code, no cookies,
-no analytics unless you add them.
+(GitHub Pages, Netlify, Cloudflare Pages) — no server-side code; the
+only third-party script is Google Analytics.
 
 ## Layout
 
