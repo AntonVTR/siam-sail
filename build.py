@@ -88,7 +88,8 @@ def lang_links(lang, content):
 
 
 def jsonld(lang, content):
-    en = content[X_DEFAULT]
+    # per-language strings: /ru/ must not serve English Product/FAQ markup
+    page = content.get(lang, content[X_DEFAULT])
     graph = [
         {
             "@type": "WebSite",
@@ -100,7 +101,7 @@ def jsonld(lang, content):
         {
             "@type": "Product",
             "name": "SIAM Skiff — DIY boat plans",
-            "description": en["description"],
+            "description": page["description"],
             "category": "Boat building plans",
             "url": f"{SITE_URL}/",
             "image": f"{SITE_URL}/assets/og.png",
@@ -115,8 +116,8 @@ def jsonld(lang, content):
             "mainEntity": [
                 {
                     "@type": "Question",
-                    "name": en[f"q{i}"],
-                    "acceptedAnswer": {"@type": "Answer", "text": en[f"a{i}"]},
+                    "name": page[f"q{i}"],
+                    "acceptedAnswer": {"@type": "Answer", "text": page[f"a{i}"]},
                 }
                 for i in range(1, 14)
             ],
@@ -127,11 +128,16 @@ def jsonld(lang, content):
 
 
 def sitemap(content):
+    # every URL lists the full alternate set (engines discount partial sets)
+    alternates = "".join(
+        f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE_URL}/'
+        f'{"" if c == X_DEFAULT else c + "/"}"/>'
+        for c in [X_DEFAULT] + [c for c in content if c != X_DEFAULT]
+    ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>'
     today = date.today().isoformat()
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{c}/" for c in content if c != X_DEFAULT]
     rows = "\n".join(
-        f"  <url><loc>{u}</loc><lastmod>{today}</lastmod>"
-        f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/></url>'
+        f"  <url><loc>{u}</loc><lastmod>{today}</lastmod>{alternates}</url>"
         for u in urls
     )
     return (

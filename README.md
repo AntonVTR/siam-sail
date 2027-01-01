@@ -35,7 +35,8 @@ change it (or pass the `SITE_URL` env var) if the site ever moves.
 | `ja` | 日本語 |
 | `zh` | 中文 |
 
-Adding one: copy `content/en.json` to `content/<code>.json`, translate the
+Only `en` and `ru` ship today; the rest are the roadmap. Adding one: copy
+`content/en.json` to `content/<code>.json`, translate the
 values (keep the keys), rebuild. The language switcher, `hreflang` tags and the
 sitemap pick it up automatically.
 
@@ -147,7 +148,7 @@ python3 build.py        # re-copy into dist/
    var instead of editing the file.
 
 The page then lives at that URL with the language switcher in the header
-(`EN ES FR JA RU TH ZH`), one directory per language.
+(`EN RU` — one entry per `content/*.json`), one directory per language.
 
 Any other static host works too: publish the **contents of `dist/`**
 (GitHub Pages, Netlify, Cloudflare Pages) — no server-side code; the
